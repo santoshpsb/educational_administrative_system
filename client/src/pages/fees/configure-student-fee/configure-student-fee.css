@@ -1,0 +1,289 @@
+/* === Base Container === */
+.student-fee-config-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    min-height: 100vh;
+    background-color: #f9fafb;
+    font-family: 'Inter', sans-serif;
+    color: #374151;
+}
+
+.student-fee-config-panel {
+    background-color: #fcfcfc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    max-width: 800px;
+    margin: 50px auto;
+    border-radius: 1rem;
+    box-shadow: 0 10px 40px rgba(118, 75, 162, 0.15);
+    border: 1px solid #f0f0f5;
+    animation: fadeIn 0.4s ease-in-out;
+    box-sizing: border-box;
+}
+
+/* === Headings === */
+.student-fee-config-heading {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #5a3d7e;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+    letter-spacing: -0.02em;
+}
+
+.student-fee-config-sub-heading {
+    font-size: 1.6rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #4a3d7e;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+/* === Search Section === */
+.student-fee-config-search-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f5;
+}
+
+/* === Loading State === */
+.student-fee-config-loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 0;
+}
+
+.student-fee-config-spinner {
+    width: 3rem;
+    height: 3rem;
+    border: 4px solid #d1d5db;
+    border-bottom-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.student-fee-config-loading-text {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    color: #6b7280;
+}
+
+/* === Student Info Display === */
+.student-fee-config-student-info {
+    
+    align-items: flex-start;
+    text-align: left;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.8rem;
+    background-color: #f3e6ff;
+}
+
+.student-fee-config-student-label {
+    font-size: 1.125rem;
+}
+
+
+/* === Fee Input Fields === */
+.student-fee-config-fee-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.student-fee-config-input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .student-fee-config-input-group {
+        flex-direction: row;
+    }
+}
+
+.student-fee-config-label {
+    color: #4b5563;
+    font-weight: 600;
+    text-transform: capitalize;
+    flex-grow: 1;
+    text-align: left;
+    margin-right: 1.5rem;
+}
+
+.student-fee-config-input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border-radius: 0.6rem;
+    border: 1px solid #d1d5db;
+    transition: all 0.2s ease-in-out;
+    background-color: #fff;
+    box-sizing: border-box;
+}
+
+/* === Remove number input arrows === */
+.student-fee-config-input[type="number"]::-webkit-outer-spin-button,
+.student-fee-config-input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.student-fee-config-input:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2);
+}
+
+.student-fee-config-save-btn-cont{
+width:max-content;
+align-items: center;
+justify-content: center;
+}
+/* === Save Button === */
+.student-fee-config-save-btn {
+    
+    width: 100%;
+    max-width: 400px; /* Added max-width for better control */
+    margin: 0 auto;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem 2rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 9999px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(118, 75, 162, 0.2);
+}
+
+.student-fee-config-save-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+}
+
+.student-fee-config-save-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.student-fee-config-save-btn--disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+    box-shadow: none;
+    transform: none;
+}
+
+/* === Responsive adjustments === */
+@media (max-width: 768px) {
+    .student-fee-config-panel {
+        padding: 30px 25px;
+        margin: 30px auto;
+    }
+    .student-fee-config-heading {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+    .student-fee-config-sub-heading {
+        font-size: 1.4rem;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.6rem;
+    }
+    .student-fee-config-search-section {
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .student-fee-config-label {
+        font-size: 1rem;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+    .student-fee-config-input {
+        padding: 0.7rem 0.9rem;
+    }
+    .student-fee-config-input-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .student-fee-config-input-group input {
+        width: 100%;
+    }
+    .student-fee-config-save-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+    .student-fee-config-student-info {
+        padding: 0.8rem 1rem;
+        font-size: 1rem;
+    }
+}
+@media (max-width: 480px) {
+    .student-fee-config-panel {
+        padding: 20px 15px;
+        margin: 20px auto;
+        border-radius: 0.8rem;
+    }
+    .student-fee-config-heading {
+        font-size: 1.8rem;
+        margin-bottom: 1.2rem;
+    }
+    .student-fee-config-sub-heading {
+        font-size: 1.2rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.8rem;
+        padding-bottom: 0.5rem;
+    }
+    .student-fee-config-search-section {
+        padding: 0.8rem;
+        margin-bottom: 1rem;
+        border-radius: 0.8rem;
+    }
+    .student-fee-config-label {
+        font-size: 0.95rem;
+    }
+    .student-fee-config-input {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+        border-radius: 0.5rem;
+    }
+    .student-fee-config-save-btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.95rem;
+    }
+    .student-fee-config-student-info {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* === Animation === */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

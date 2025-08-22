@@ -1,0 +1,280 @@
+/* report-searchbar.css */
+
+.search-component__wrapper {
+    display: flex;
+    align-items: stretch; /* Ensures all children match the height of the tallest */
+    font-family: 'Inter', sans-serif; /* Consistent font with other components */
+    height: 40px; /* Slightly taller for better touch targets and visual appeal */
+    border-radius: 8px; /* Overall rounded appearance */
+    overflow: hidden; /* Ensures borders/shadows conform to wrapper's border-radius */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Subtle shadow for depth */
+    width: 100%; /* Ensure it takes full available width from its parent */
+}
+
+/* New: Dropdown Label */
+.search-component__dropdown-label {
+    display: flex;
+    align-items: center;
+    padding: 0 10px; /* Padding for the label */
+    background-color: #f3f4f6; /* Match dropdown background */
+    border: 1px solid #d1d5db;
+    border-right: none;
+    color: #6b7280; /* Muted text color for the label */
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap; /* Prevent text wrapping */
+    border-radius: 8px 0 0 8px; /* Rounded corners only on the left side */
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+.search-component__dropdown-icon {
+    margin-right: 6px; /* Space between icon and text */
+    color: #9ca3af; /* Muted icon color */
+}
+
+/* NEW: Wrapper for the select and custom arrow image */
+.search-component__select-wrapper {
+    position: relative; /* Crucial for positioning the custom arrow */
+    height: 100%; /* Ensure wrapper matches height of flex item */
+    flex-shrink: 0; /* Prevent shrinking */
+    /* Distribute remaining space, allowing dropdown to grow if needed, but primarily controlled by content */
+}
+
+/* Dropdown (e.g., "Search by ID / Name") */
+.search-component__dropdown {
+    /* HIDE THE NATIVE BROWSER DROPDOWN ARROW */
+    -webkit-appearance: none; /* For WebKit browsers (Chrome, Safari) */
+    -moz-appearance: none;     /* For Mozilla Firefox */
+    appearance: none;          /* Standard property */
+
+    /* Remove default arrow in IE/Edge (specific pseudo-element) */
+    &::-ms-expand {
+        display: none;
+    }
+
+    border: 1px solid #d1d5db; /* Light grey border */
+    outline: none; /* Remove default focus outline */
+    /* Adjust padding to make space for the custom image arrow */
+    padding: 0 30px 0 12px; /* Increased right padding for arrow image */
+    background-color: #f3f4f6; /* Light background */
+    font-size: 0.95rem; /* Slightly larger font */
+    color: #4f30cb; /* Darker text color */
+    cursor: pointer;
+    height: 100%; /* Match wrapper height */
+    box-sizing: border-box; /* Include padding in element's total height */
+    border-radius: 0; /* No rounded corners here, as label handles left */
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; /* Smooth transitions for all properties */
+    /* Let the content define minimum width, but allow it to grow */
+    min-width: fit-content;
+    white-space: nowrap;
+}
+
+.search-component__dropdown:hover {
+    background-color: #e6e6e6; /* Slightly darker on hover (adjusted from purple) */
+    border-color: #b0b0b0; /* Light grey border on hover */
+}
+
+.search-component__dropdown:focus {
+    border-color: #4f46e5; /* Primary color border on focus */
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.3); /* More pronounced focus ring */
+    z-index: 1; /* Bring to front on focus to ensure border is visible */
+}
+
+/* NEW: Styling for the custom image arrow */
+.search-component__custom-arrow-img {
+    position: absolute;
+    right: 10px; /* Adjust this value to position the arrow */
+    top: 50%;
+    transform: translateY(-50%); /* Vertically center the image */
+    pointer-events: none; /* Allow clicks to pass through to the <select> */
+    width: 17px; /* Set desired width for your arrow image */
+    height: 20px; /* Set desired height for your arrow image, or auto */
+    object-fit: contain; /* Ensure image scales down nicely without distortion */
+}
+
+
+/* Input field and clear button container */
+.search-component__input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-grow: 1; /* Allows input to take up available space */
+    height: 100%;
+    /* New: Set width to 60% of the total flex container (wrapper) */
+    flex-basis: 60%;
+    min-width: 120px; /* Ensure a minimum usable width for the input */
+}
+
+/* Input field */
+.search-component__input-field {
+    border: 1px solid #d1d5db; /* Light grey border */
+    border-left: none; /* No left border */
+    border-right: none; /* No right border */
+    outline: none; /* Remove default focus outline */
+    padding: 0 32px 0 16px; /* Adjusted padding for text and clear button */
+    font-size: 0.95rem;
+    color: #1f2937; /* Dark text color */
+    width: 100%; /* Take full width of its container */
+    height: 100%;
+    box-sizing: border-box;
+    background-color: #ffffff; /* White background */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-component__input-field::placeholder {
+    color: #9ca3af; /* Lighter placeholder text */
+}
+
+.search-component__input-field:focus {
+    border-color: #4f46e5; /* Primary color border on focus */
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2); /* Subtle focus ring */
+    z-index: 1; /* Bring to front on focus to ensure border is visible */
+}
+
+/* Clear button (X icon) inside input field */
+.search-component__clear-button {
+    position: absolute;
+    right: 12px; /* Position to the right */
+    font-size: 1.2rem; /* Slightly larger for visibility */
+    color: #6b7280; /* Muted color */
+    cursor: pointer;
+    user-select: none; /* Prevent text selection */
+    transition: color 0.2s ease;
+    line-height: 1; /* Ensure perfect vertical centering */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%; /* Align vertically with input */
+    padding-left: 5px; /* Ensure space from text */
+}
+
+.search-component__clear-button:hover {
+    color: #374151; /* Darker on hover */
+}
+
+/* Search button (magnifying glass) */
+.search-component__search-button {
+    border: 1px solid #4f46e5; /* Primary color border */
+    border-left: none; /* No border between input and button */
+    border-radius: 0 8px 8px 0; /* Rounded corners only on the right side */
+    background-color: #4f46e5; /* Primary background color */
+    color: white; /* White icon color */
+    font-size: 1.1rem; /* Icon size */
+    width: 50px; /* Fixed width for the button */
+    height: 100%;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+.search-component__search-button:hover {
+    background-color: #4338ca; /* Slightly darker on hover */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow on hover */
+}
+
+.search-component__search-button:active {
+    transform: scale(0.98); /* Slight press effect */
+}
+
+.search-component__search-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.4);
+    z-index: 1; /* Bring to front on focus */
+}
+
+/* IMPORTANT: For Font Awesome icon to display, make sure you have
+    Font Awesome CDN linked in your public/index.html or imported
+    via npm package in your project.
+    Example CDN in public/index.html <head>:
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+*/
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .search-component__wrapper {
+        /* flex-direction: column; -- REMOVED to keep it horizontal */
+        height: 40px; /* Maintain fixed height */
+        border-radius: 8px; /* Apply overall border-radius */
+    }
+
+    /* Adjustments for the new label in mobile */
+    .search-component__dropdown-label {
+        /* display: none; -- REMOVED to keep it visible as per "always horizontal" */
+        border-radius: 8px 0 0 8px; /* Maintain left rounded corners */
+        border-bottom: 1px solid #d1d5db; /* Add back border as it's not stacking */
+    }
+
+    /* Adjust select wrapper for mobile */
+    .search-component__select-wrapper {
+        height: 40px; /* Maintain height */
+    }
+
+    .search-component__dropdown {
+        border-radius: 0; /* No rounded corners here */
+        border-left: 1px solid #d1d5db; /* Ensure border is present */
+        border-right: 1px solid #d1d5db; /* Ensure border is present */
+        border-top: 1px solid #d1d5db; /* Ensure border is present */
+    }
+
+   
+
+    .search-component__input-field {
+        border-left: 1px solid #d1d5db; /* Ensure border is present */
+        border-right: 1px solid #d1d5db; /* Ensure border is present */
+        border-top: 1px solid #d1d5db; /* Ensure border is present */
+        border-radius: 0;
+    }
+
+    .search-component__search-button {
+        border-radius: 0 8px 8px 0; /* Maintain right rounded corners */
+        border-left: 1px solid #4f46e5; /* Ensure border is present */
+        border-top: 1px solid #4f46e5; /* Ensure border is present */
+        height: 100%; /* Maintain height */
+        padding: 0; /* Remove vertical padding */
+    }
+}
+
+@media (max-width: 480px) {
+    .search-component__wrapper {
+        height: 36px; /* Slightly smaller height for very small screens */
+    }
+    .search-component__dropdown-label,
+    .search-component__dropdown,
+    .search-component__input-field,
+    .search-component__search-button {
+        font-size: 0.85rem; /* Slightly smaller font for very small screens */
+        /* Adjusted padding values for 36px height */
+        padding: 0 8px;
+    }
+    .search-component__dropdown {
+        padding: 0 28px 0 8px; /* Adjusted padding for arrow on smaller dropdown */
+    }
+    .search-component__input-field {
+        padding: 0 28px 0 10px; /* Adjusted padding for text and clear button */
+    }
+    .search-component__clear-button {
+        font-size: 1rem;
+        right: 8px;
+    }
+    .search-component__search-button {
+        width: 40px; /* Smaller fixed width for the button */
+    }
+    .search-component__dropdown-icon {
+        margin-right: 4px;
+    }
+    .search-component__custom-arrow-img {
+        width: 15px;
+        right: 8px;
+    }
+}
+
+/* Ensure the wrapper doesn't have minimum width issues */
+.search-component__wrapper {
+    min-width: 280px; /* Adjust as needed based on content */
+    /* Add a max-width if you want to limit its growth, e.g., max-width: 700px; */
+}

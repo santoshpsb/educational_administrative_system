@@ -1,0 +1,496 @@
+/* fee_report.css */
+
+/* Overall Page Container */
+.fee-report__page-container {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  min-height: calc(100vh - 84px); /* Adjust for header if applicable */
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Content Wrapper to center and control max width */
+.fee-report__content-wrapper {
+  width: 100%;
+  max-width: 1690px; /* Increased max-width for overall content */
+  display: flex; /* Use flexbox to manage child elements */
+  flex-direction: column; /* Stack children vertically */
+  align-items: center; /* Center children horizontally */
+}
+
+/* Title */
+.fee-report__title {
+  font-size: 2.5rem;
+  color: #5a3d7e; /* Darker purple */
+  margin-bottom: 2.5rem;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+/* Card Styling for sections */
+.fee-report__controls-card,
+.fee-report__search-card,
+.fee-report__table-card {
+  background: #fff;
+  padding: 1.5rem; /* Reduced padding here for compactness */
+  border-radius: 1rem;
+  box-shadow: 0 8px 25px rgba(118, 75, 162, 0.1);
+  margin-bottom: 1.5rem; /* Reduced margin-bottom here */
+  border: 1px solid #eee; /* Subtle border */
+  width: 100%; /* Default to full width of parent */
+}
+
+/* Specific width control for smaller cards (academic year and search) */
+.fee-report__controls-card,
+.fee-report__search-card {
+  max-width: 700px; /* Set a maximum width for these cards */
+  margin-left: auto; /* Center the cards */
+  margin-right: auto; /* Center the cards */
+}
+
+/* Section Heading */
+.fee-report__section-heading {
+  font-size: 1.6rem; /* Slightly reduced font size */
+  color: #7b4f9e; /* Medium purple */
+  margin-bottom: 1rem; /* Reduced margin-bottom */
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e9e2f2;
+  font-weight: 600;
+}
+
+/* Input Group */
+.fee-report__input-group {
+  margin-bottom: 1rem; /* Reduced margin-bottom */
+}
+
+/* Label */
+.fee-report__label {
+  display: block;
+  margin-bottom: 0.5rem; /* Reduced margin-bottom */
+  font-weight: 500;
+  color: #555;
+  font-size: 0.95rem; /* Slightly reduced font size */
+}
+
+/* Input with Icon Container */
+.fee-report__input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.fee-report__input-icon {
+  position: absolute;
+  left: 12px;
+  color: #999;
+  font-size: 1rem;
+  z-index: 1;
+}
+
+/* Select Input */
+.fee-report__select-input {
+  width: 100%;
+  padding: 0.7rem 0.8rem 0.7rem 2.8rem; /* Reduced vertical padding */
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  color: #333;
+  appearance: none; /* Remove default arrow */
+  background-color: #fff;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%236c757d%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13%205.7L146.2%20208.8%2018.5%2075.1a17.6%2017.6%200%200%200-25.7%2023.1l132.8%20132.8a17.6%2017.6%200%200%200%2025.7%200L287%2092.6a17.6%2017.6%200%200%200%200-23.2z%22%2F%3E%3C%2Fsvg%3E'); /* Custom arrow */
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.8em;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.fee-report__select-input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3);
+  outline: none;
+}
+
+
+/* Search Bar Integration (assuming SearchBar has its own internal styling or adapts) */
+/* If SearchBar needs specific integration, define styles here based on its expected structure. */
+/* For example, if it expects a container class: */
+.fee-report__search-card .search-bar-container { /* Assuming SearchBar renders this */
+    padding: 0; /* Remove internal padding if card already provides it */
+    box-shadow: none; /* Remove internal shadow */
+    border: none; /* Remove internal border */
+    background-color: transparent;
+}
+
+
+/* Loading Spinner */
+.fee-report__loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 0;
+  color: #7b4f9e;
+  font-size: 1.2rem;
+  gap: 1rem;
+}
+
+.fee-report__spinner {
+  border: 5px solid rgba(118, 75, 162, 0.2);
+  border-top: 5px solid #7b4f9e;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Table Container for overflow */
+.fee-report__table-container {
+  overflow-x: auto; /* Enable horizontal scrolling for tables */
+  border-radius: 0.75rem;
+  border: 1px solid #e0e0e0;
+  margin-top: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Table Styling */
+.fee-report__table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px; /* Ensure table has minimum width for readability */
+}
+
+.fee-report__table-header {
+  background-color: #f3effa; /* Light purple header */
+  color: #5a3d7e;
+  padding: 1rem 1.2rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap; /* Prevent wrapping of headers */
+  border-bottom: 2px solid #dcd3e7;
+}
+
+.fee-report__table tbody tr {
+  border-bottom: 1px solid #eee;
+}
+
+.fee-report__table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.fee-report__table tbody tr:hover {
+  background-color: #fcfaff; /* Very light purple on hover */
+}
+
+/* Table Data Cells */
+.fee-report__table-data {
+  padding: 1rem 1.2rem;
+  vertical-align: middle;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.fee-report__total-due {
+  font-weight: 700;
+  color: #d63384; /* Highlight total due */
+}
+
+/* No records found message */
+.fee-report__no-records {
+  text-align: center !important;
+  color: #888;
+  padding: 2rem !important;
+  font-style: italic;
+}
+
+/* View Details Button */
+.fee-report__details-button {
+  background-color: #8b5cf6; /* Light purple button */
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  white-space: nowrap; /* Prevent text wrap */
+}
+
+.fee-report__details-button:hover {
+  background-color: #a78bfa; /* Darker purple on hover */
+  transform: translateY(-1px);
+}
+
+.fee-report__details-button:active {
+  transform: translateY(0);
+}
+
+/* Pagination Controls */
+.fee-report__pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+
+.fee-report__pagination-button {
+  background-color: #7b4f9e;
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fee-report__pagination-button:hover:not(:disabled) {
+  background-color: #5a3d7e;
+  transform: translateY(-1px);
+}
+
+.fee-report__pagination-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.fee-report__pagination-info {
+  font-size: 1rem;
+  color: #555;
+  font-weight: 500;
+}
+
+/* PDF Download Button */
+.fee-report__pdf-download-block {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.fee-report__download-button {
+  background-color: #28a745; /* Green for download */
+  color: #fff;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  display: inline-flex; /* Use flex to align icon and text */
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+}
+
+.fee-report__download-button:hover:not(:disabled) {
+  background-color: #218838; /* Darker green on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(40, 167, 69, 0.3);
+}
+
+.fee-report__download-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Spinner for download button */
+.fee-report__download-button .fee-report__spinner {
+  width: 1em;
+  height: 1em;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid #fff;
+}
+
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .fee-report__page-container {
+    padding: 2rem 1rem;
+  }
+  .fee-report__title {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+  }
+  .fee-report__controls-card,
+  .fee-report__search-card,
+  .fee-report__table-card {
+    padding: 1.2rem; /* Adjusted padding */
+    margin-bottom: 1.2rem; /* Adjusted margin */
+  }
+  .fee-report__section-heading {
+    font-size: 1.5rem; /* Adjusted font size */
+    margin-bottom: 1rem; /* Adjusted margin */
+  }
+  .fee-report__table-header,
+  .fee-report__table-data {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+  /* Further adjust max-width for controls/search on smaller screens if needed */
+  .fee-report__controls-card,
+  .fee-report__search-card {
+    max-width: 600px; /* Slightly reduce max-width for larger tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .fee-report__page-container {
+    padding: 1.5rem 0.8rem;
+  }
+  .fee-report__title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .fee-report__controls-card,
+  .fee-report__search-card,
+  .fee-report__table-card {
+    padding: 1rem; /* Adjusted padding */
+    margin-bottom: 1rem; /* Adjusted margin */
+    border-radius: 0.75rem;
+  }
+  .fee-report__section-heading {
+    font-size: 1.3rem; /* Adjusted font size */
+    margin-bottom: 0.8rem; /* Adjusted margin */
+    padding-bottom: 0.5rem;
+  }
+  .fee-report__label {
+    font-size: 0.9rem; /* Adjusted font size */
+    margin-bottom: 0.4rem; /* Adjusted margin */
+  }
+  .fee-report__select-input {
+    padding: 0.6rem 0.7rem 0.6rem 2.5rem; /* Adjusted padding */
+    font-size: 0.9rem; /* Adjusted font size */
+  }
+  .fee-report__input-icon {
+    font-size: 0.9rem;
+    left: 10px;
+  }
+  .fee-report__table {
+    min-width: 700px; /* Adjusted min-width for smaller tablets */
+  }
+  .fee-report__table-header,
+  .fee-report__table-data {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  .fee-report__details-button {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  .fee-report__pagination-button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+  .fee-report__pagination-info {
+    font-size: 0.9rem;
+  }
+  .fee-report__download-button {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  .fee-report__loading-spinner p {
+    font-size: 1rem;
+  }
+  .fee-report__spinner {
+    width: 40px;
+    height: 40px;
+  }
+  /* Further adjust max-width for controls/search on medium tablets */
+  .fee-report__controls-card,
+  .fee-report__search-card {
+    max-width: 500px; /* Reduce max-width further */
+  }
+}
+
+@media (max-width: 576px) { /* Mobile phones */
+  .fee-report__page-container {
+    padding: 1rem 0.5rem;
+  }
+  .fee-report__title {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+  .fee-report__controls-card,
+  .fee-report__search-card,
+  .fee-report__table-card {
+    padding: 0.8rem; /* Adjusted padding */
+    margin-bottom: 0.8rem; /* Adjusted margin */
+    border-radius: 0.5rem;
+  }
+  .fee-report__section-heading {
+    font-size: 1.1rem; /* Adjusted font size */
+    margin-bottom: 0.6rem; /* Adjusted margin */
+    padding-bottom: 0.4rem; /* Adjusted padding */
+  }
+  .fee-report__label {
+    font-size: 0.8rem; /* Adjusted font size */
+    margin-bottom: 0.3rem; /* Adjusted margin */
+  }
+  .fee-report__select-input {
+    padding: 0.5rem 0.6rem 0.5rem 2.2rem; /* Adjusted padding */
+    font-size: 0.8rem; /* Adjusted font size */
+  }
+  .fee-report__input-icon {
+    font-size: 0.8rem;
+    left: 8px;
+  }
+  .fee-report__table {
+    min-width: 550px; /* Smaller min-width for mobile */
+  }
+  .fee-report__table-header,
+  .fee-report__table-data {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.75rem;
+  }
+  .fee-report__details-button {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.75rem;
+  }
+  .fee-report__pagination-controls {
+    flex-direction: column; /* Stack buttons vertically */
+    gap: 0.8rem;
+  }
+  .fee-report__pagination-button {
+    width: 100%; /* Full width buttons */
+    max-width: 200px; /* Limit max width */
+    padding: 0.6rem 1rem;
+  }
+  .fee-report__pagination-info {
+    font-size: 0.85rem;
+  }
+  .fee-report__download-button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+  .fee-report__loading-spinner p {
+    font-size: 0.9rem;
+  }
+  .fee-report__spinner {
+    width: 30px;
+    height: 30px;
+  }
+  /* Ensure controls/search cards are still centered and manageable on small screens */
+  .fee-report__controls-card,
+  .fee-report__search-card {
+    max-width: 100%; /* Allow to take full width of content-wrapper on very small screens */
+  }
+}

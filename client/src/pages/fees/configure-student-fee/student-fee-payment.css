@@ -1,0 +1,427 @@
+/* student_fee_pay.css */
+
+/* Overall Page Container for the Form */
+.sfp-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Align to top to prevent form from being squished */
+  min-height: calc(100vh - 84px); /* Account for fixed Navbar height */
+  padding: 2rem 1rem; /* Generous padding for all sides */
+  font-family: 'Inter', sans-serif; /* Consistent font */
+  color: #333; /* Default text color */
+  box-sizing: border-box; /* Include padding in element's total width and height */
+  overflow-y: auto; /* Allow vertical scrolling if content overflows */
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* Form Styling */
+.sfp-form {
+  max-width: 600px; /* Adjust max-width as needed for this form */
+  width: 100%; /* Ensure it takes full width up to max-width */
+  background: #fff;
+  padding: 1.5rem 2.5rem 2.5rem 2.5rem; /* Top, Right, Bottom, Left */
+  border-radius: 1rem; /* More pronounced rounded corners */
+  box-shadow: 0 10px 30px rgba(118, 75, 162, 0.1); /* Softer, larger shadow */
+  box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+/* Form Title (H2) */
+.sfp-form-title {
+  font-size: 2.2rem; /* Larger, more prominent title */
+  color: #5a3d7e; /* Darker purple for headings */
+  text-align: center;
+  margin-bottom: 1.5rem; /* More space below title */
+  font-weight: 700;
+  margin-top: 0; /* Remove any default top margin for the title */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05); /* Subtle text shadow */
+}
+
+/* New: Section Card/Panel */
+.sfp-section-card {
+  background-color: #fcfcfc; /* Slightly different background for card */
+  border: 1px solid #e0e0e0; /* Light border */
+  border-radius: 0.75rem; /* Match form's border-radius or slightly smaller */
+  padding: 2rem; /* Internal padding for the card */
+  margin-bottom: 2rem; /* Space between cards */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Very subtle shadow for depth */
+}
+
+/* Section Heading (H3) within cards */
+.sfp-section-heading {
+  font-size: 1.8rem; /* Slightly larger for prominence */
+  margin-top: 0; /* Remove top margin if it's the first element in the card */
+  margin-bottom: 1.5rem; /* Adjust as needed */
+  text-align: center; /* Center section titles */
+  font-weight: 600;
+  background: linear-gradient(90deg, #764ba2 0%, #667eea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border-bottom: 2px solid #e9d8fd; /* Subtle border at bottom */
+  padding-bottom: 0.75rem;
+}
+
+/* New: Input Field Container */
+.sfp-input-group {
+  margin-bottom: 1.5rem; /* Space between input groups */
+  position: relative; /* Needed for absolute positioning of icons/errors */
+}
+
+/* Label Styling */
+.sfp-label {
+  display: block; /* Make labels take full width */
+  margin-bottom: 0.5rem; /* Reduced space as it's part of the group */
+  font-weight: 600;
+  color: #4a5568; /* Darker text for labels */
+  font-size: 1rem;
+}
+
+.sfp-label--mandatory::before {
+  content: "*"; /* Asterisk for mandatory fields */
+  color: #ef4444; /* Red color for asterisk */
+  margin-left: 0.25rem;
+  font-weight: 700;
+}
+
+/* Input Fields (text, select, date) */
+.sfp-text-input,
+.sfp-select-input,
+.sfp-date-input {
+  width: 100%; /* Full width within their container */
+  padding: 0.75rem 1rem; /* Generous padding */
+  border: 1px solid #cbd5e0; /* Light grey border */
+  border-radius: 0.5rem; /* Rounded corners */
+  font-size: 1rem;
+  color: #2d3748; /* Dark text for input values */
+  background-color: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box; /* Include padding in element's total width */
+  margin-top: 0; /* Remove top margin as label has bottom margin */
+}
+
+.sfp-text-input::placeholder {
+  color: #a0aec0; /* Lighter placeholder text */
+  opacity: 1; /* Ensure placeholder is visible */
+}
+
+.sfp-text-input:focus,
+.sfp-select-input:focus,
+.sfp-date-input:focus {
+  outline: none; /* Remove default outline */
+  border-color: #764ba2; /* Purple border on focus */
+  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2); /* Soft focus ring */
+}
+
+/* Input with Icon Wrapper */
+.sfp-input-with-icon {
+    position: relative;
+    display: flex; /* Use flex to align icon and input */
+    align-items: center; /* Vertically center icon */
+}
+.sfp-input-with-icon .sfp-text-input,
+.sfp-input-with-icon .sfp-select-input,
+.sfp-input-with-icon .sfp-date-input {
+    padding-left: 2.5rem; /* Make space for the icon */
+}
+
+.sfp-input-icon {
+    position: absolute;
+    left: 0.8rem;
+    color: #9ca3af; /* Light grey icon color */
+    font-size: 1rem;
+    pointer-events: none; /* Make sure it doesn't block clicks on the input */
+    z-index: 1; /* Ensure icon is above input if needed */
+}
+
+/* Error Styling */
+.sfp-input--error {
+  border-color: #ef4444; /* Red border for errors */
+}
+
+.sfp-input--error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); /* Red focus ring for errors */
+}
+
+.sfp-error-message {
+  color: #ef4444; /* Red text for error messages */
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  font-weight: 500;
+  display: block; /* Ensure it takes its own line */
+}
+
+/* Error Icon */
+.sfp-error-icon {
+    position: absolute;
+    color: #ef4444; /* Red color */
+    font-size: 1.1rem;
+    pointer-events: none; /* Make sure it doesn't block clicks on the input */
+    z-index: 2; /* Ensure it's above the input */
+}
+/* Adjust error icon position within label when error message is below it */
+.sfp-label > .sfp-error-icon {
+    top: 45%; /* Center relative to the label's height after its content */
+    transform: translateY(-50%);
+    right: 2.5rem; /* Keep it to the right, consistent with overall adjustment */
+}
+
+
+/* Submit Button */
+.sfp-submit-button {
+  display: block; /* Take full width for easier centering */
+  width: fit-content; /* Adjust width to content */
+  margin: 3rem auto 0 auto; /* Center button and add space above */
+  padding: 0.8rem 2.5rem; /* Generous padding */
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); /* Gradient background */
+  color: white;
+  border: none;
+  border-radius: 9999px; /* Pill shape */
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease; /* Smooth transitions */
+  box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3); /* Button shadow */
+  outline: none; /* Remove default outline */
+}
+
+.sfp-submit-button:hover {
+  transform: translateY(-3px); /* Lift effect on hover */
+  box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4); /* Stronger shadow on hover */
+}
+
+.sfp-submit-button:active {
+  transform: translateY(0); /* Press down effect on active */
+  box-shadow: 0 3px 10px rgba(118, 75, 162, 0.2);
+}
+
+/* Loading State for Submit Button */
+.sfp-submit-button--loading {
+    cursor: not-allowed;
+    background: linear-gradient(90deg, #a0a0a0 0%, #b0b0b0 100%); /* Grey out */
+    box-shadow: none;
+    transform: none;
+    display: flex; /* Use flex to center spinner and text */
+    align-items: center;
+    justify-content: center;
+}
+
+.sfp-submit-button--loading .sfp-spinner {
+    display: inline-block;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 0.8s linear infinite;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Styles for the individual fee items */
+.sfp-fee-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+  background-color: #f7f7f7;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e0e0e0;
+}
+
+.sfp-fee-item-remove-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 6px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+}
+
+.sfp-fee-item-remove-button:hover {
+  background-color: #c82333;
+}
+
+.sfp-fee-item-type {
+  flex: 1;
+  font-weight: bold;
+  color: #5a3d7e;
+}
+
+.sfp-fee-item-due-input,
+.sfp-fee-item-paying-input {
+  width: 100px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 0.3rem;
+  font-size: 0.9rem;
+  color: #2d3748;
+}
+
+.sfp-fee-item-due-input {
+  background-color: #eee;
+  cursor: not-allowed;
+}
+
+/* General error message not tied to a specific field */
+.sfp-general-error {
+  color: #ef4444;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) { /* Tablet and smaller desktops */
+  .sfp-form {
+    padding: 2rem;
+  }
+  .sfp-form-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  .sfp-section-card {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .sfp-section-heading {
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+  }
+  .sfp-input-group {
+    margin-bottom: 1.2rem;
+  }
+  .sfp-text-input,
+  .sfp-select-input,
+  .sfp-date-input {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+  }
+  .sfp-input-with-icon .sfp-text-input,
+  .sfp-input-with-icon .sfp-select-input,
+  .sfp-input-with-icon .sfp-date-input {
+    padding-left: 2.5rem;
+  }
+  .sfp-label {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) { /* Smaller tablets and large phones */
+  .sfp-page-container {
+    padding: 1rem 0.5rem; /* Less horizontal padding */
+    align-items: stretch; /* Allow form to stretch if needed */
+  }
+  .sfp-form {
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 5px 20px rgba(118, 75, 162, 0.1); /* Lighter shadow on mobile */
+  }
+  .sfp-form-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .sfp-section-heading {
+    font-size: 1.4rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+  .sfp-label {
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+  }
+  .sfp-text-input,
+  .sfp-select-input,
+  .sfp-date-input {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.9rem;
+  }
+  .sfp-input-with-icon .sfp-text-input,
+  .sfp-input-with-icon .sfp-select-input,
+  .sfp-input-with-icon .sfp-date-input {
+    padding-left: 2.5rem;
+  }
+  .sfp-submit-button {
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+    margin-top: 2rem;
+  }
+  .sfp-fee-item {
+    flex-wrap: wrap; /* Allow wrapping of fee item elements */
+    padding: 0.6rem 0.8rem;
+  }
+  .sfp-fee-item-remove-button {
+    font-size: 1.1rem;
+    padding: 1px 5px;
+  }
+  .sfp-fee-item-type {
+    flex-basis: 100%; /* Take full width on small screens */
+    margin-bottom: 0.5rem;
+  }
+  .sfp-fee-item-due-input,
+  .sfp-fee-item-paying-input {
+    width: calc(50% - 15px); /* Adjust width for two columns */
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) { /* Smaller Phones */
+  .sfp-form {
+    padding: 1rem;
+  }
+  .sfp-form-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .sfp-section-card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  .sfp-section-heading {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+  .sfp-label {
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+  }
+  .sfp-input-group {
+    margin-bottom: 1rem;
+  }
+  .sfp-text-input,
+  .sfp-select-input,
+  .sfp-date-input {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+  .sfp-input-with-icon .sfp-text-input,
+  .sfp-input-with-icon .sfp-select-input,
+  .sfp-input-with-icon .sfp-date-input {
+    padding-left: 2.5rem;
+  }
+  .sfp-error-message {
+    font-size: 0.8rem;
+  }
+  .sfp-submit-button {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+  }
+  .sfp-fee-item-due-input,
+  .sfp-fee-item-paying-input {
+    width: 100%; /* Stack on very small screens */
+  }
+}

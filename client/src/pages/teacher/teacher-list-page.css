@@ -1,0 +1,421 @@
+/* src/pages/teacher-list-page.css */
+
+/* Main Container for the View Teacher Page */
+.teacher-view-page__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+    padding: 2rem 1.5rem; /* Increased padding around the content */
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    min-height: calc(100vh - 84px); /* Full height minus Navbar */
+    box-sizing: border-box;
+    overflow-y: auto; /* Allow vertical scrolling if content overflows */
+    overflow-x: hidden; /* Prevent horizontal scrolling for the container itself */
+}
+
+/* Heading for the teacher list */
+.teacher-view-page__heading {
+    font-size: 2.5rem; /* Larger, more prominent heading */
+    color: #5a3d7e; /* Darker purple for headings */
+    margin: 1rem 0 1.5rem; /* Reduced top margin to decrease space from search section */
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05); /* Subtle text shadow */
+    letter-spacing: -0.02em; /* Subtle letter spacing for refined look */
+}
+
+/* Base Card Styling (Applied only to actual teacher cards and potentially other content blocks if desired) */
+.teacher-view-page__card {
+    background-color: #ffffff;
+    border-radius: 0.75rem; /* Slightly smaller border-radius than container */
+    box-shadow: 0 6px 20px rgba(118, 75, 162, 0.1);
+    border-left: 5px solid #764ba2; /* Colorful left border for decoration */
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Align content to the left */
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+    position: relative;
+    width: 100%; /* Ensure cards fill their grid area */
+    box-sizing: border-box; /* Include padding and border in element's total width and height */
+}
+
+.teacher-view-page__card:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 8px 25px rgba(118, 75, 162, 0.15); /* Stronger shadow on hover */
+}
+
+/* -------------------- Search Section Styling -------------------- */
+.teacher-view-page__search-section {
+    width: 100%;
+    max-width: 550px; /* Limit width of search bar container */
+    margin-bottom: 1rem;
+    /* Removed background, padding, shadow, border-radius from .teacher-view-page__card */
+    display: flex; /* To center the SearchBar component */
+    justify-content: center; /* Center the SearchBar horizontally */
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 1rem; /* Optional: small horizontal padding if searchbar component itself doesn't have it */
+}
+
+
+/* -------------------- Teacher Cards Grid Styling -------------------- */
+.teacher-view-page__grid-container {
+    width: 100%;
+    max-width: 1200px; /* Match overall content width */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Responsive grid columns */
+    gap: 1.5rem; /* Space between cards */
+    margin-bottom: 2rem;
+    padding: 1.5rem; /* Padding inside the grid container */
+    background-color: #fcfcfc; /* Slightly different background for the grid area */
+    border-radius: 1rem;
+    box-shadow: 0 6px 30px rgba(118, 75, 162, 0.12);
+    border: 1px solid #f0f0f5; /* Subtle border for decoration */
+    box-sizing: border-box;
+}
+
+.teacher-view-page__card-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.teacher-view-page__avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #e6e6fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: #5a3d7e;
+    margin-right: 1rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.teacher-view-page__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.teacher-view-page__card-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #5a3d7e;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.teacher-view-page__card-id {
+    font-size: 0.95rem;
+    color: #4a5568;
+    margin-top: 0.25rem;
+    font-weight: 500;
+}
+
+.teacher-view-page__card-details {
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.teacher-view-page__detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px dotted #d0d0e0;
+    padding-bottom: 0.5rem;
+}
+
+.teacher-view-page__detail-item:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.teacher-view-page__detail-label {
+    font-weight: 700;
+    color: #333;
+    margin-right: 0.5rem;
+}
+
+.teacher-view-page__classes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: #4a5568;
+}
+
+.teacher-view-page__classes-list li {
+    border-radius: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    margin-bottom: 0.4rem;
+    display: inline-block;
+    margin-right: 0.5rem;
+    color: #4a3d7e;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teacher-view-page__classes-list li:last-child {
+    margin-bottom: 0;
+}
+
+.teacher-view-page__classes-list li:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.teacher-view-page__no-classes {
+    font-size: 0.9rem;
+    color: #888;
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+
+.teacher-view-page__card-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+    margin-top: auto;
+}
+
+/* No data message in grid */
+.teacher-view-page__no-data {
+    text-align: center;
+    color: #6b7280;
+    padding: 3rem;
+    font-style: italic;
+    font-size: 1.2rem;
+    grid-column: 1 / -1;
+    background-color: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* -------------------- Pagination Controls Styling -------------------- */
+.teacher-view-page__pagination {
+    width: 100%;
+    max-width: 500px; /* Limit width of pagination block */
+    display: flex;
+    justify-content: center; /* Keep buttons and page number horizontal */
+    align-items: center; /* Vertically align items */
+    gap: 1.5rem; /* Space between items */
+    margin-bottom: 2rem; /* Space below pagination */
+    /* Removed background, padding, shadow, border-radius, and border-left from .teacher-view-page__card */
+    box-sizing: border-box;
+    padding: 0.8rem 1.8rem; /* Add back some padding to the pagination container itself */
+}
+
+.teacher-view-page__pagination-button {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(118, 75, 162, 0.2);
+}
+
+.teacher-view-page__pagination-button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+    box-shadow: none;
+    transform: none;
+}
+
+.teacher-view-page__pagination-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+}
+
+.teacher-view-page__pagination-info {
+    font-size: 1.1rem;
+    color: #374151;
+    font-weight: 500;
+}
+
+/* -------------------- General Elements (Action Buttons, Spinners) -------------------- */
+
+/* Action Buttons (Edit, Delete) */
+.teacher-view-page__action-button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    margin: 0;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
+}
+
+.teacher-view-page__action-button:hover {
+    background-color: rgba(118, 75, 162, 0.1);
+    transform: translateY(-2px);
+}
+
+.teacher-view-page__action-button:active {
+    transform: translateY(0);
+}
+
+.teacher-view-page__action-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.3);
+}
+
+/* Specific button colors for Font Awesome icons */
+.teacher-view-page__action-button--edit {
+    color: #22c55e;
+}
+.teacher-view-page__action-button--edit i {
+    color: #22c55e;
+}
+
+.teacher-view-page__action-button--delete {
+    color: #ef4444;
+}
+.teacher-view-page__action-button--delete i {
+    color: #ef4444;
+}
+
+/* Spinner for main content area (e.g., when fetching all teachers) */
+.teacher-view-page__spinner-container {
+    display: flex;
+    flex-direction: column; /* Changed to column to stack spinner and text */
+    justify-content: center;
+    align-items: center;
+    padding: 4rem;
+    width: 100%;
+    grid-column: 1 / -1; /* Span across all columns in the grid */
+    gap: 15px; /* Space between spinner and text */
+    font-size: 1.2em; /* Larger text for loading message */
+    color: #555;
+}
+
+.teacher-view-page__spinner {
+    border: 4px solid rgba(118, 75, 162, 0.2);
+    border-top: 4px solid #764ba2;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+/* Spinner for action buttons (e.g., Deactivate button) */
+.teacher-view-page__spinner--small {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid #fff;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Delete Confirmation Popup Styles (These should ideally be in ConfirmationModal.css, but if they are still here, they are removed from the specific elements) */
+/* The classes below are assumed to have been moved to ConfirmationModal.css */
+/* .teacher-view-page__delete-confirm-overlay { ... } */
+/* .teacher-view-page__delete-confirm-popup { ... } */
+/* .teacher-view-page__delete-confirm-popup p { ... } */
+/* .teacher-view-page__delete-confirm-buttons { ... } */
+/* .teacher-view-page__delete-confirm-popup .teacher-view-page__confirm-button,
+.teacher-view-page__delete-confirm-popup .teacher-view-page__cancel-button { ... } */
+/* .teacher-view-page__delete-confirm-popup .teacher-view-page__confirm-button:hover { ... } */
+/* .teacher-view-page__delete-confirm-popup .teacher-view-page__cancel-button:hover { ... } */
+/* .teacher-view-page__delete-confirm-popup .teacher-view-page__close-popup { ... } */
+/* @keyframes fadeInScale { ... } */
+
+
+/* --- Responsive Adjustments --- */ 
+@media (max-width: 1024px) {
+    .teacher-view-page__container { padding: 1.5rem 1rem; }
+    .teacher-view-page__heading { font-size: 2.2rem; margin: rem 0 1.2rem; }
+    .teacher-view-page__card { padding: 1.5rem; margin-bottom: 1.5rem; }
+    .teacher-view-page__grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.2rem; padding: 1.2rem;
+    }
+    .teacher-view-page__card-title { font-size: 1.4rem; }
+    .teacher-view-page__card-id, .teacher-view-page__detail-item { font-size: 0.9rem; }
+    .teacher-view-page__classes-list li { padding: 0.25rem 0.5rem; font-size: 0.85rem; }
+    .teacher-view-page__action-button { font-size: 0.95rem; padding: 0.5rem 0.8rem; }
+    .teacher-view-page__pagination { gap: 1rem; padding: 0.7rem 1.5rem; } /* Adjusted padding */
+    .teacher-view-page__pagination-button { padding: 0.7rem 1.5rem; font-size: 0.9rem; }
+}
+
+@media (max-width: 768px) {
+    .teacher-view-page__container { padding: 1rem 0.8rem; }
+    .teacher-view-page__heading { font-size: 2rem; margin: 1rem 0 1rem; }
+    .teacher-view-page__card { padding: 1.5rem; margin-bottom: 1.2rem; border-radius: 0.75rem; }
+    .teacher-view-page__grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1rem; padding: 1rem; margin-bottom: 1.2rem; border-radius: 0.75rem;
+    }
+    .teacher-view-page__avatar { width: 50px; height: 50px; font-size: 1.8rem; }
+    .teacher-view-page__card-title { font-size: 1.3rem; }
+    .teacher-view-page__card-id, .teacher-view-page__detail-item, .teacher-view-page__classes-list li, .teacher-view-page__no-classes { font-size: 0.85rem; }
+    .teacher-view-page__card-actions { padding-top: 1rem; gap: 0.8rem; }
+    .teacher-view-page__action-button { font-size: 0.9rem; padding: 0.4rem 0.7rem; }
+    .teacher-view-page__pagination { gap: 0.8rem; padding: 0.6rem 1.2rem; } /* Adjusted padding */
+    .teacher-view-page__pagination-button { padding: 0.6rem 1.2rem; font-size: 0.85rem; }
+    .teacher-view-page__pagination-info { font-size: 0.95rem; }
+    .teacher-view-page__no-data { padding: 2rem; font-size: 1rem; }
+    .teacher-view-page__spinner { width: 30px; height: 30px; }
+    .teacher-view-page__spinner-container { padding: 3rem; }
+}
+
+@media (max-width: 576px) {
+    .teacher-view-page__container { padding: 0.8rem 0.5rem; }
+    .teacher-view-page__heading { font-size: 1.8rem; margin: 1rem 0 0.8rem; }
+    .teacher-view-page__card { padding: 1.5rem; margin-bottom: 1rem; border-radius: 0.5rem; }
+    .teacher-view-page__grid-container {
+        grid-template-columns: 1fr;
+        gap: 0.8rem; padding: 0.8rem; margin-bottom: 1rem; border-radius: 0.5rem;
+    }
+    .teacher-view-page__avatar { width: 40px; height: 40px; font-size: 1.5rem; margin-right: 0.8rem; }
+    .teacher-view-page__card-title { font-size: 1.2rem; }
+    .teacher-view-page__card-id, .teacher-view-page__detail-item, .teacher-view-page__classes-list li, .teacher-view-page__no-classes { font-size: 0.8rem; }
+    .teacher-view-page__detail-item { margin-bottom: 0.4rem; padding-bottom: 0.4rem; }
+    .teacher-view-page__classes-list li { margin-bottom: 0.3rem; margin-right: 0.4rem; }
+    .teacher-view-page__card-actions { padding-top: 1rem; gap: 0.6rem; }
+    .teacher-view-page__action-button { font-size: 0.85rem; padding: 0.3rem 0.6rem; }
+    .teacher-view-page__pagination { gap: 0.6rem; padding: 0.5rem 1rem; } /* Adjusted padding */
+    .teacher-view-page__pagination-button { padding: 0.5rem 1rem; font-size: 0.8rem; }
+    .teacher-view-page__pagination-info { font-size: 0.85rem; }
+    .teacher-view-page__no-data { padding: 1.5rem; font-size: 0.9rem; }
+    .teacher-view-page__spinner { width: 25px; height: 25px; }
+    .teacher-view-page__spinner-container { padding: 2rem; }
+}

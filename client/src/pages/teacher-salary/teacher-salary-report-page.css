@@ -1,0 +1,523 @@
+/* teacher_salary_view.css */
+
+/* Main Container for the View Salary Page */
+.teacher-salary-view__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center content horizontally */
+  padding: 2rem 1.5rem; /* Increased padding around the content */
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  min-height: calc(100vh - 84px); /* Full height minus Navbar */
+  box-sizing: border-box;
+  overflow-y: auto; /* Allow vertical scrolling if content overflows */
+  overflow-x: hidden; /* Prevent horizontal scrolling for the container itself */
+}
+
+/* Heading for the salary report */
+.teacher-salary-view__heading {
+  font-size: 2.5rem; /* Larger, more prominent heading */
+  color: #5a3d7e; /* Darker purple for headings */
+  margin: 1rem 0 1.5rem; /* Reduced top margin to decrease space from search section */
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05); /* Subtle text shadow */
+  letter-spacing: -0.02em; /* Subtle letter spacing for refined look */
+}
+
+/* Card-like Styling for Sections (used for controls and table) */
+.teacher-salary-view__card {
+  width: 100%;
+  max-width: 1200px; /* Increased max-width for overall content */
+  background-color: #fff;
+  border-radius: 1rem; /* More pronounced rounded corners */
+  box-shadow: 0 8px 25px rgba(118, 75, 162, 0.1); /* Softer, larger shadow */
+  padding: 1.5rem; /* Internal padding for cards */
+  margin-bottom: 2rem; /* Space between cards */
+  box-sizing: border-box;
+  transition: box-shadow 0.3s ease; /* Smooth transition for shadow */
+}
+
+/* Controls Section Styling */
+.teacher-salary-view__controls-section {
+  max-width: 800px; /* Limit width of controls card */
+  margin-bottom: 1rem; /* Reduced bottom margin to decrease space to heading */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end; /* Align items to the bottom */
+  gap: 1.5rem; /* Space between control groups */
+}
+
+.teacher-salary-view__section-heading {
+  width: 100%; /* Make heading span full width */
+  font-size: 1.8rem; /* Slightly larger for prominence */
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+  background: linear-gradient(90deg, #764ba2 0%, #667eea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border-bottom: 2px solid #e9d8fd;
+  padding-bottom: 0.75rem;
+}
+
+
+/* Control Group (label + input/select) */
+.teacher-salary-view__control-group {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Allow groups to grow */
+  min-width: 180px; /* Minimum width before wrapping */
+}
+
+.teacher-salary-view__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 1rem;
+}
+
+/* Input with Icon Wrapper */
+.teacher-salary-view__input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.teacher-salary-view__input-with-icon .teacher-salary-view__select-input {
+    padding-left: 2.5rem; /* Space for the icon */
+    width: 100%;
+}
+
+/* Icon inside input fields */
+.teacher-salary-view__input-icon {
+  position: absolute;
+  left: 0.8rem;
+  color: #9ca3af;
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Select Input Styling */
+.teacher-salary-view__select-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  color: #2d3748;
+  background-color: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+  -webkit-appearance: none; /* Remove default arrow */
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%20viewBox%3D%220%200%20292.4%20292.4%22%3E%3Cpath%20fill%3D%22%23666666%22%20d%3D%22M287%20197.8L146.2%2057%205.4%20197.8z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 0.7em top 50%, 0 0;
+  background-size: 0.65em auto, 100%;
+}
+
+.teacher-salary-view__select-input:focus {
+  outline: none;
+  border-color: #764ba2;
+  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2);
+}
+
+/* Action Button (Generate Report, Download PDF) */
+.teacher-salary-view__action-button {
+  border: none;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); /* Gradient background */
+  color: #fff;
+  padding: 0.8rem 1.8rem;
+  border-radius: 9999px; /* Pill shape */
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(118, 75, 162, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* Space between icon and text */
+}
+
+.teacher-salary-view__action-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+}
+
+.teacher-salary-view__action-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Specific button colors for Font Awesome icons */
+.teacher-salary-view__action-button--generate i {
+  color: #fff;
+}
+
+.teacher-salary-view__action-button--download {
+  background: linear-gradient(90deg, #28a745 0%, #218838 100%); /* Green for download */
+  margin-top: 1.5rem; /* Space from table */
+}
+
+.teacher-salary-view__action-button--download i {
+  color: #fff;
+}
+
+.teacher-salary-view__action-button--download:hover:not(:disabled) {
+  background: linear-gradient(90deg, #218838 0%, #1e7e34 100%);
+}
+
+
+/* Report Table Section */
+.teacher-salary-view__table-wrapper {
+  /* This class now acts as the .teacher-view__grid-container for the table */
+  width: 100%;
+  max-width: 1200px;
+  padding: 1.5rem;
+  background-color: #fcfcfc;
+  border-radius: 1rem;
+  box-shadow: 0 6px 30px rgba(118, 75, 162, 0.12);
+  border: 1px solid #f0f0f5;
+  box-sizing: border-box;
+  overflow-x: auto; /* Allow horizontal scrolling for table on small screens */
+}
+
+.teacher-salary-view__report-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #5a3d7e;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e9d8fd;
+}
+
+.teacher-salary-view__salary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  overflow: hidden; /* Ensures rounded corners apply to table content */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.teacher-salary-view__salary-table th,
+.teacher-salary-view__salary-table td {
+  padding: 1rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.teacher-salary-view__salary-table th {
+  background-color: #f5f5f5;
+  color: #5a3d7e;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.teacher-salary-view__salary-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.teacher-salary-view__salary-table tbody tr:hover {
+  background-color: #f8f8f8;
+}
+
+/* No data message */
+.teacher-salary-view__no-data {
+  text-align: center;
+  color: #6b7280;
+  padding: 3rem;
+  font-style: italic;
+  font-size: 1.2rem;
+  background-color: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  max-width: 800px;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+/* Loading Spinner */
+.teacher-salary-view__spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem;
+  width: 100%;
+  max-width: 800px; /* Constrain spinner container width */
+  margin-top: 2rem;
+  background-color: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.teacher-salary-view__spinner {
+  border: 4px solid rgba(118, 75, 162, 0.2);
+  border-top: 4px solid #764ba2;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Pagination Controls */
+.teacher-salary-view__pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #fcfcfc;
+  border-top: 1px solid #eee;
+  border-bottom-left-radius: 1rem; /* Match card border-radius */
+  border-bottom-right-radius: 1rem;
+}
+
+.teacher-salary-view__pagination-button {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(118, 75, 162, 0.2);
+}
+
+.teacher-salary-view__pagination-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+  box-shadow: none;
+  transform: none;
+}
+
+.teacher-salary-view__pagination-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+}
+
+.teacher-salary-view__pagination-info {
+  font-size: 1.1rem;
+  color: #374151;
+  font-weight: 500;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) { /* Laptops and larger tablets */
+  .teacher-salary-view__container {
+    padding: 1.5rem 1rem;
+  }
+  .teacher-salary-view__heading {
+    font-size: 2.2rem;
+    margin: 1rem 0 1.2rem;
+  }
+  .teacher-salary-view__card {
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+  .teacher-salary-view__controls-section {
+    gap: 1rem;
+  }
+  .teacher-salary-view__section-heading {
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+  }
+  .teacher-salary-view__select-input {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+  }
+  .teacher-salary-view__action-button {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.95rem;
+  }
+  .teacher-salary-view__report-title {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  .teacher-salary-view__salary-table th,
+  .teacher-salary-view__salary-table td {
+    padding: 0.8rem 0.6rem;
+    font-size: 0.9rem;
+  }
+  .teacher-salary-view__pagination {
+    gap: 1rem;
+    padding: 0.8rem;
+  }
+  .teacher-salary-view__pagination-button {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  .teacher-salary-view__pagination-info {
+    font-size: 0.95rem;
+  }
+  .teacher-salary-view__no-data,
+  .teacher-salary-view__spinner-container {
+    padding: 3rem;
+    font-size: 1rem;
+  }
+  .teacher-salary-view__spinner {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 768px) { /* Tablets and larger phones */
+  .teacher-salary-view__container {
+    padding: 1rem 0.8rem;
+  }
+  .teacher-salary-view__heading {
+    font-size: 2rem;
+    margin: 1rem 0 1rem;
+  }
+  .teacher-salary-view__card {
+    padding: 1rem;
+    margin-bottom: 1.2rem;
+    border-radius: 0.75rem;
+  }
+  .teacher-salary-view__controls-section {
+    flex-direction: column; /* Stack controls vertically */
+    align-items: stretch;
+    gap: 0.8rem;
+  }
+  .teacher-salary-view__control-group {
+    min-width: unset; /* Remove min-width */
+  }
+  .teacher-salary-view__section-heading {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .teacher-salary-view__select-input {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.9rem;
+  }
+  .teacher-salary-view__input-with-icon .teacher-salary-view__select-input {
+    padding-left: 2rem; /* Adjust padding for smaller icons */
+  }
+  .teacher-salary-view__input-icon {
+    left: 0.6rem;
+    font-size: 0.9rem;
+  }
+  .teacher-salary-view__action-button {
+    width: 100%; /* Full width button */
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+  }
+  .teacher-salary-view__report-title {
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+  }
+  .teacher-salary-view__salary-table th,
+  .teacher-salary-view__salary-table td {
+    padding: 0.6rem 0.4rem;
+    font-size: 0.85rem;
+  }
+  .teacher-salary-view__pagination {
+    gap: 0.8rem;
+    padding: 0.6rem;
+  }
+  .teacher-salary-view__pagination-button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+  .teacher-salary-view__pagination-info {
+    font-size: 0.9rem;
+  }
+  .teacher-salary-view__no-data,
+  .teacher-salary-view__spinner-container {
+    padding: 2rem;
+    font-size: 0.9rem;
+  }
+  .teacher-salary-view__spinner {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+@media (max-width: 576px) { /* Smaller phones */
+  .teacher-salary-view__container {
+    padding: 0.8rem 0.5rem;
+  }
+  .teacher-salary-view__heading {
+    font-size: 1.8rem;
+    margin: 1rem 0 0.8rem;
+  }
+  .teacher-salary-view__card {
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+  }
+  .teacher-salary-view__section-heading {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+  .teacher-salary-view__label {
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+  }
+  .teacher-salary-view__select-input {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+  .teacher-salary-view__input-icon {
+    left: 0.4rem;
+    font-size: 0.8rem;
+  }
+  .teacher-salary-view__action-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  .teacher-salary-view__report-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+  }
+  .teacher-salary-view__salary-table th,
+  .teacher-salary-view__salary-table td {
+    padding: 0.5rem 0.3rem;
+    font-size: 0.75rem;
+  }
+  .teacher-salary-view__pagination {
+    gap: 0.6rem;
+    padding: 0.5rem;
+  }
+  .teacher-salary-view__pagination-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+  .teacher-salary-view__pagination-info {
+    font-size: 0.85rem;
+  }
+  .teacher-salary-view__no-data,
+  .teacher-salary-view__spinner-container {
+    padding: 1.5rem;
+    font-size: 0.8rem;
+  }
+  .teacher-salary-view__spinner {
+    width: 20px;
+    height: 20px;
+  }
+}

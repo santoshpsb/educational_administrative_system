@@ -1,0 +1,120 @@
+/* FeeCategoryConfig.css - Enhanced Professional Look */
+.fee-category-config__container {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /* Modern, clean font */
+    padding: 2rem; /* Increased padding for more breathing room */
+    max-width: 800px; /* Max width to keep content readable on large screens */
+    margin: 2rem auto; /* Center the container */
+    background-color: #ffffff; /* Clean white background */
+    border-radius: 12px; /* Softer rounded corners */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); /* Subtle, professional shadow */
+}
+
+.fee-category-config__title {
+    font-size: 2rem; /* Larger, more impactful title */
+    color: #2c3e50; /* Darker, sophisticated title color */
+    margin-bottom: 1.5rem; /* More space below the title */
+    text-align: center; /* Center the title */
+    font-weight: 600; /* Slightly bolder title */
+}
+
+.fee-category-config__categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px; /* Slightly increased gap for better spacing */
+    margin-top: 1.5rem;
+    justify-content: center; /* Center the category buttons */
+}
+
+.fee-category-config__category-btn {
+    padding: 12px 24px; /* More generous padding */
+    border-radius: 25px; /* Pill-shaped buttons for a modern look */
+    border: 1px solid #dcdcdc; /* Lighter, subtle border */
+    background-color: #f8f9fa; /* Off-white background for subtle contrast */
+    color: #495057; /* Softer dark text color */
+    cursor: pointer;
+    text-transform: capitalize;
+    font-size: 0.95rem; /* Slightly larger font size for readability */
+    font-weight: 500; /* Medium font weight */
+    transition: all 0.3s ease-in-out; /* Smoother, comprehensive transition */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Very subtle shadow for depth */
+}
+
+.fee-category-config__category-btn:hover {
+    background-color: #e9ecef; /* Light hover effect */
+    border-color: #b0b0b0; /* Border darkens on hover */
+    transform: translateY(-2px); /* Slight lift effect on hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Enhanced shadow on hover */
+}
+
+.fee-category-config__category-btn--active {
+    background-color: #007bff; /* Primary brand blue for active state */
+    color: white;
+    border-color: #007bff; /* Border matches background for active state */
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.25); /* More prominent shadow for active */
+    transform: translateY(-1px); /* Keep it slightly lifted */
+}
+
+.fee-category-config__category-btn--active:hover {
+    background-color: #0056b3; /* Darker blue on hover for active state */
+    border-color: #0056b3;
+}
+
+
+.fee-category-config__save-btn {
+    display: block; /* Make button full width for better click target */
+    width: fit-content; /* Adjust width to content */
+    margin: 2.5rem auto 1rem auto; /* Center button with more top margin */
+    padding: 14px 30px; /* Larger padding for a more substantial button */
+    background-color: #28a745; /* Green for save action */
+    color: white;
+    border: none;
+    border-radius: 8px; /* Slightly more rounded than small buttons */
+    cursor: pointer;
+    font-size: 1.1rem; /* Larger font size */
+    font-weight: 600; /* Bolder text */
+    transition: background-color 0.3s ease-in-out, transform 0.2s ease;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2); /* Subtle shadow for save button */
+}
+
+.fee-category-config__save-btn:hover:enabled {
+    background-color: #218838; /* Darker green on hover */
+    transform: translateY(-2px); /* Lift effect on hover */
+    box-shadow: 0 6px 16px rgba(40, 167, 69, 0.3);
+}
+
+.fee-category-config__save-btn:disabled {
+    background-color: #cccccc; /* Lighter grey when disabled */
+    cursor: not-allowed;
+    color: #6c757d; /* Softer text color when disabled */
+    box-shadow: none; /* No shadow when disabled */
+    transform: none; /* No lift when disabled */
+}
+
+.fee-category-config__message {
+    margin-top: 1.5rem; /* More space above messages */
+    padding: 12px 20px; /* Padding inside message boxes */
+    border-radius: 8px; /* Rounded corners for messages */
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+.fee-category-config__message--error {
+    color: #dc3545; /* Bootstrap-like red for errors */
+    background-color: #f8d7da; /* Light red background */
+    border: 1px solid #f5c6cb; /* Red border */
+}
+
+.fee-category-config__message--success {
+    color: #28a745; /* Bootstrap-like green for success */
+    background-color: #d4edda; /* Light green background */
+    border: 1px solid #c3e6cb; /* Green border */
+}
+
+.fee-category-config__loading-text {
+    font-style: italic;
+    color: #6c757d; /* Softer gray for loading text */
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+}

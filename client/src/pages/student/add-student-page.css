@@ -1,0 +1,484 @@
+/* add-student-page.css */
+
+/* Overall Page Container for the Form */
+.add-student-page__container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top to prevent form from being squished */
+    min-height: calc(100vh - 84px); /* Account for fixed Navbar height */
+    padding: 2rem 1rem; /* Generous padding for all sides */
+    font-family: 'Inter', sans-serif; /* Consistent font */
+    color: #333; /* Default text color */
+    box-sizing: border-box; /* Include padding in element's total width and height */
+    overflow-y: auto; /* Allow vertical scrolling if content overflows */
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* Form Styling */
+.add-student-page__form {
+    max-width: 800px; /* Increased max-width for better form layout */
+    width: 100%; /* Ensure it takes full width up to max-width */
+    background: #fff;
+    padding: 1.5rem 2.5rem 2.5rem 2.5rem; /* Top, Right, Bottom, Left */
+    border-radius: 1rem; /* More pronounced rounded corners */
+    box-shadow: 0 10px 30px rgba(118, 75, 162, 0.1); /* Softer, larger shadow */
+    box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+/* Form Title (H2) */
+.add-student-page__form-title {
+    font-size: 2.2rem; /* Larger, more prominent title */
+    color: #5a3d7e; /* Darker purple for headings */
+    text-align: center;
+    margin-bottom: 1.5rem; /* More space below title */
+    font-weight: 700;
+    margin-top: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05); /* Subtle text shadow */
+}
+
+/* New: Section Card/Panel */
+.add-student-page__section-card {
+    background-color: #fcfcfc; /* Slightly different background for card */
+    border: 1px solid #e0e0e0; /* Light border */
+    border-radius: 0.75rem; /* Match form's border-radius or slightly smaller */
+    padding: 2rem; /* Internal padding for the card */
+    margin-bottom: 2rem; /* Space between cards */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Very subtle shadow for depth */
+}
+.add-student-page__success-message {
+    color: #28a745; /* Green color for success */
+    font-weight: 600; /* Make it a bit bolder */
+}
+/* Section Heading (H3) within cards */
+.add-student-page__section-heading {
+    font-size: 1.8rem; /* Slightly larger for prominence */
+    margin-top: 0; /* Remove top margin if it's the first element in the card */
+    margin-bottom: 1.5rem; /* Adjust as needed */
+    text-align: center; /* Center section titles */
+    font-weight: 600;
+    background: linear-gradient(90deg, #764ba2 0%, #667eea 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border-bottom: 2px solid #e9d8fd; /* Subtle border at bottom */
+    padding-bottom: 0.75rem;
+}
+
+/* New: Input Field Container */
+.add-student-page__input-group {
+    margin-bottom: 1.5rem; /* Space between input groups */
+    position: relative; /* Needed for absolute positioning of icons/errors */
+}
+
+/* Label Styling */
+.add-student-page__label {
+    display: block; /* Make labels take full width */
+    margin-bottom: 0.5rem; /* Reduced space as it's part of the group */
+    font-weight: 600;
+    color: #4a5568; /* Darker text for labels */
+    font-size: 1rem;
+}
+
+.add-student-page__label--mandatory::before {
+    content: "*"; /* Asterisk for mandatory fields */
+    color: #ef4444; /* Red color for asterisk */
+    margin-left: 0.25rem;
+    font-weight: 700;
+}
+
+/* Input Fields (text, select, date) */
+.add-student-page__text-input,
+.add-student-page__select-input,
+.add-student-page__date-input {
+    width: 100%; /* Full width within their container */
+    padding: 0.75rem 1rem; /* Generous padding */
+    border: 1px solid #cbd5e0; /* Light grey border */
+    border-radius: 0.5rem; /* Rounded corners */
+    font-size: 1rem;
+    color: #2d3748; /* Dark text for input values */
+    background-color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box; /* Include padding in element's total width */
+    margin-top: 0; /* Remove top margin as label has bottom margin */
+}
+
+.add-student-page__text-input::placeholder,
+.add-student-page__address-input::placeholder {
+    color: #a0aec0; /* Lighter placeholder text */
+    opacity: 1; /* Ensure placeholder is visible */
+}
+
+.add-student-page__text-input:focus,
+.add-student-page__select-input:focus,
+.add-student-page__date-input:focus,
+.add-student-page__address-input:focus {
+    outline: none; /* Remove default outline */
+    border-color: #764ba2; /* Purple border on focus */
+    box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2); /* Soft focus ring */
+}
+
+/* New: Input with Icon Wrapper */
+.add-student-page__input-with-icon {
+    position: relative;
+    display: flex; /* Use flex to align icon and input */
+    align-items: center; /* Vertically center icon */
+}
+.add-student-page__input-with-icon .add-student-page__text-input,
+.add-student-page__input-with-icon .add-student-page__select-input,
+.add-student-page__input-with-icon .add-student-page__date-input {
+    padding-left: 2.5rem; /* Make space for the icon */
+}
+/* Specific padding for address inputs within icon wrapper to fix overlap */
+.add-student-page__input-with-icon .add-student-page__address-input {
+    padding-left: 2.5rem; /* Ensure sufficient space for icon */
+}
+
+.add-student-page__input-icon {
+    position: absolute;
+    left: 0.8rem;
+    color: #9ca3af; /* Light grey icon color */
+    font-size: 1rem;
+    pointer-events: none; /* Make sure it doesn't block clicks on the input */
+    z-index: 1; /* Ensure icon is above input if needed */
+}
+
+/* Address Group (multiple inputs in one group) */
+.add-student-page__address-group {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    gap: 1rem; /* Space between address inputs */
+}
+
+.add-student-page__address-input {
+    flex: 1 1 calc(50% - 0.5rem); /* Two columns on larger screens */
+    min-width: 150px; /* Minimum width before wrapping */
+    padding: 0.75rem 1rem; /* Base padding */
+    border: 1px solid #cbd5e0;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    color: #2d3748;
+    background-color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+    margin-top: 0;
+}
+
+/* Error Styling */
+.add-student-page__input--error {
+    border-color: #ef4444; /* Red border for errors */
+}
+
+.add-student-page__input--error:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); /* Red focus ring for errors */
+}
+
+.add-student-page__error-message {
+    color: #ef4444; /* Red text for error messages */
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    font-weight: 500;
+    display: block; /* Ensure it takes its own line */
+}
+
+/* New: Error Icon */
+.add-student-page__error-icon {
+    position: absolute;
+    color: #ef4444; /* Red color */
+    font-size: 1.1rem;
+    pointer-events: none; /* Make sure it doesn't block clicks on the input */
+    z-index: 2; /* Ensure it's above the input */
+}
+/* Adjust error icon position within label when error message is below it */
+.add-student-page__label > .add-student-page__error-icon {
+    top: 45%; /* Center relative to the label's height after its content */
+    transform: translateY(-50%);
+    right: 2.5rem; /* Keep it to the right, consistent with overall adjustment */
+}
+
+
+/* Submit Button */
+.add-student-page__submit-button {
+    display: block; /* Take full width for easier centering */
+    width: fit-content; /* Adjust width to content */
+    margin: 3rem auto 0 auto; /* Center button and add space above */
+    padding: 0.8rem 2.5rem; /* Generous padding */
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); /* Gradient background */
+    color: white;
+    border: none;
+    border-radius: 9999px; /* Pill shape */
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Smooth transitions */
+    box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3); /* Button shadow */
+    outline: none; /* Remove default outline */
+}
+
+.add-student-page__submit-button:hover {
+    transform: translateY(-3px); /* Lift effect on hover */
+    box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4); /* Stronger shadow on hover */
+}
+
+.add-student-page__submit-button:active {
+    transform: translateY(0); /* Press down effect on active */
+    box-shadow: 0 3px 10px rgba(118, 75, 162, 0.2);
+}
+
+/* New: Loading State for Submit Button */
+.add-student-page__submit-button--loading {
+    cursor: not-allowed;
+    background: linear-gradient(90deg, #a0a0a0 0%, #b0b0b0 100%); /* Grey out */
+    box-shadow: none;
+    transform: none;
+    display: flex; /* Use flex to center spinner and text */
+    align-items: center;
+    justify-content: center;
+}
+
+.add-student-page__submit-button--loading .add-student-page__spinner {
+    display: inline-block;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 0.8s linear infinite;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* --- React Toastify Custom Styles --- */
+/* Override default styles for ToastContainer */
+
+/* Override default styles for ToastContainer */
+.Toastify__toast-container {
+    padding: 5rem;
+    font-family: 'Inter', sans-serif;
+    z-index: 9999;
+    width: fit-content;
+    max-width: 320px;
+}
+
+/* Base toast styling */
+.Toastify__toast {
+    border-radius: 0.75rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    color: #fff;
+    min-height: auto;
+    display: flex;
+    align-items: center;
+}
+
+/* Icon styling within toasts */
+.Toastify__toast-icon {
+    margin-right: 0.75rem;
+    font-size: 1.5rem;
+    color: #ffffff; /* Make sure icon is always white */
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.4)); /* Slight shadow to boost visibility */
+}
+
+/* Progress bar styling */
+.Toastify__progress-bar {
+    background-color: rgba(255, 255, 255, 1); /* More opaque for better visibility */
+    height: 5px; /* Thicker bar for better contrast */
+    border-radius: 2px;
+}
+
+
+
+/* Specific styles for different toast types */
+.Toastify__toast--success {
+    background: linear-gradient(90deg, #28a745 0%, #218838 100%);
+}
+
+.Toastify__toast--error {
+    background: linear-gradient(90deg, #dc3545 0%, #c82333 100%);
+}
+
+.Toastify__toast--warning {
+    background: linear-gradient(90deg, #ffc107 0%, #e0a800 100%);
+    color: #212529; /* Dark text for light background */
+}
+
+.Toastify__toast--warning .Toastify__toast-icon {
+    color: #212529; /* Dark icon on yellow background */
+}
+
+.Toastify__toast--info {
+    background: linear-gradient(90deg, #17a2b8 0%, #138496 100%);
+}
+
+/* Close button styling */
+.Toastify__close-button {
+    color: rgba(255, 255, 255, 0.9);
+    opacity: 1;
+    font-size: 1.5rem;
+    right: 15px;
+    transition: color 0.2s ease;
+    filter: drop-shadow(0 0 1px rgba(0,0,0,0.4)); /* Improve visibility */
+}
+
+.Toastify__close-button:hover {
+    color: #fff;
+}
+
+/* Force icon color and remove background fill */
+.Toastify__toast-icon svg {
+    color: white !important; /* Ensures icon is white regardless of toast type */
+    fill: white !important;   /* Ensures SVG fill is also white */
+    background: none !important; /* Remove circular bg if applied */
+    width: 1.5rem;
+    height: 1.5rem;
+    filter: drop-shadow(0 0 1px rgba(0,0,0,0.6)); /* Improves visibility */
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) { /* Tablet and smaller desktops */
+    .add-student-page__form {
+        padding: 2rem;
+    }
+    .add-student-page__form-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+    .add-student-page__section-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .add-student-page__section-heading {
+        font-size: 1.6rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1.2rem;
+    }
+    .add-student-page__input-group {
+        margin-bottom: 1.2rem;
+    }
+    .add-student-page__text-input,
+    .add-student-page__select-input,
+    .add-student-page__date-input,
+    .add-student-page__address-input {
+        padding: 0.6rem 0.9rem;
+        font-size: 0.95rem;
+    }
+    .add-student-page__input-with-icon .add-student-page__text-input,
+    .add-student-page__input-with-icon .add-student-page__select-input,
+    .add-student-page__input-with-icon .add-student-page__date-input,
+    .add-student-page__input-with-icon .add-student-page__address-input { /* Apply padding for icon on smaller screens too */
+        padding-left: 2.5rem;
+    }
+    .add-student-page__label {
+        font-size: 0.95rem;
+    }
+    .add-student-page__address-group {
+        gap: 0.8rem;
+    }
+}
+
+@media (max-width: 768px) { /* Smaller tablets and large phones */
+    .add-student-page__page-container {
+        padding: 1rem 0.5rem; /* Less horizontal padding */
+        align-items: stretch; /* Allow form to stretch if needed */
+    }
+    .add-student-page__form {
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+        box-shadow: 0 5px 20px rgba(118, 75, 162, 0.1); /* Lighter shadow on mobile */
+    }
+    .add-student-page__form-title {
+        font-size: 1.8rem;
+        margin-bottom: 1.2rem;
+    }
+    .add-student-page__section-heading {
+        font-size: 1.4rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.8rem;
+    }
+    .add-student-page__label {
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+    }
+    .add-student-page__text-input,
+    .add-student-page__select-input,
+    .add-student-page__date-input,
+    .add-student-page__address-input {
+        padding: 0.5rem 0.7rem;
+        font-size: 0.9rem;
+    }
+    .add-student-page__input-with-icon .add-student-page__text-input,
+    .add-student-page__input-with-icon .add-student-page__select-input,
+    .add-student-page__input-with-icon .add-student-page__date-input,
+    .add-student-page__input-with-icon .add-student-page__address-input { /* Apply padding for icon on smaller screens too */
+        padding-left: 2.5rem;
+    }
+    .add-student-page__address-input {
+        flex: 1 1 100%; /* Stack address inputs vertically on mobile */
+        min-width: unset; /* Remove min-width constraint */
+    }
+    .add-student-page__address-group {
+        gap: 0.5rem; /* Smaller gap for stacked inputs */
+    }
+    .add-student-page__submit-button {
+        padding: 0.6rem 1.5rem;
+        font-size: 1rem;
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 480px) { /* Smaller Phones */
+    .add-student-page__form {
+        padding: 1rem;
+    }
+    .add-student-page__form-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .add-student-page__section-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    .add-student-page__section-heading {
+        font-size: 1.2rem;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
+    }
+    .add-student-page__label {
+        font-size: 0.85rem;
+        margin-bottom: 0.4rem;
+    }
+    .add-student-page__input-group {
+        margin-bottom: 1rem;
+    }
+    .add-student-page__text-input,
+    .add-student-page__select-input,
+    .add-student-page__date-input,
+    .add-student-page__address-input {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.85rem;
+    }
+    .add-student-page__input-with-icon .add-student-page__text-input,
+    .add-student-page__input-with-icon .add-student-page__select-input,
+    .add-student-page__input-with-icon .add-student-page__date-input,
+    .add-student-page__input-with-icon .add-student-page__address-input { /* Apply padding for icon on smaller screens too */
+        padding-left: 2.5rem;
+    }
+    .add-student-page__error-message {
+        font-size: 0.8rem;
+    }
+    .add-student-page__submit-button {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.9rem;
+        margin-top: 1.5rem;
+    }
+}

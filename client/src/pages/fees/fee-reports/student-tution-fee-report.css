@@ -1,0 +1,398 @@
+/* Main Container for the Tuition Fee Report Page */
+.student-tuition__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+    padding: 2rem 1.5rem; /* Increased padding around the content */
+    font-family: 'Inter', sans-serif; /* Consistent font */
+    color: #333; /* Default text color */
+    min-height: calc(100vh - 84px); /* Full height minus Navbar */
+    box-sizing: border-box;
+    overflow-y: auto; /* Allow vertical scrolling if content overflows */
+    overflow-x: hidden; /* Prevent horizontal scrolling for the container itself */
+}
+
+.student-tuition__container .search-bar{
+    justify-content: center;
+}
+/* Heading for the tuition fee report */
+.student-tuition__heading {
+    font-size: 2.5rem; /* Larger, more prominent heading */
+    color: #5a3d7e; /* Darker purple for headings, consistent with other views */
+    margin: 1rem 0 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05); /* Subtle text shadow */
+    letter-spacing: -0.02em;
+}
+
+/* Card-like Styling for Controls Section (dropdowns and search button) */
+.student-tuition__controls-card {
+    background-color: #ffffff;
+    padding: 20px 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 900px; /* Adjusted max-width for multiple selects */
+    margin-bottom: 25px;
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    justify-content: center; /* Center items horizontally */
+    gap: 20px; /* Space between input groups */
+    box-sizing: border-box;
+}
+
+/* Input group for labels and select inputs */
+.student-tuition__input-group {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Allows items to grow and take available space */
+    min-width: 150px; /* Minimum width before wrapping */
+}
+
+/* Styling for labels */
+.student-tuition__label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+    font-size: 0.95em;
+}
+
+/* Styling for select dropdowns */
+.student-tuition__select-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1em;
+    color: #333;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+    appearance: none; /* Removes default browser styling for select */
+    -webkit-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.2-6.5H18.6c-5.9%200-11.4%203.4-13.2%208.2-1.8%204.8-.4%2010.6%203.2%2014.2l128%20127.9c3.6%203.6%208.3%205.4%2013.1%205.4s9.5-1.8%2013.1-5.4l128-127.9c3.6-3.6%205-9.4%203.2-14.2z%22%2F%3E%3C%2Fsvg%3E'); /* Custom arrow for select */
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 12px;
+    padding-right: 40px; /* Make space for the custom arrow */
+}
+
+.student-tuition__select-input:focus {
+    border-color: #007bff; /* Example focus color, match your theme */
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    outline: none;
+}
+
+/* Styling for action buttons (Search, Download PDF) */
+.student-tuition__action-button {
+    background-color: #6c757d; /* Default gray, consistent with pagination buttons */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 30px; /* Space above button */
+    display: inline-flex; /* For icon and text alignment */
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.student-tuition__action-button:hover:not(:disabled) {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
+
+.student-tuition__action-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.8;
+    transform: none;
+}
+
+/* Specific styling for the search button */
+.student-tuition__action-button--search {
+    background-color: #5a3d7e; /* Purple for search button */
+    box-shadow: 0 4px 10px rgba(90, 61, 126, 0.2);
+}
+
+.student-tuition__action-button--search:hover:not(:disabled) {
+    background-color: #4a2f6b;
+    box-shadow: 0 6px 15px rgba(90, 61, 126, 0.3);
+}
+
+/* Table Card Styling */
+.student-tuition__table-card {
+    width: 100%;
+    max-width: 1800px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+    margin-top: 20px;
+}
+
+/* New: Report Header for Title and Download Button */
+.student-tuition__report-header {
+    display: flex;
+    justify-content: space-between; /* Pushes items to ends */
+    align-items: center; /* Vertically centers items */
+    margin-bottom: 15px; /* Space between header and table */
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.student-tuition__report-title {
+    font-size: 1.4em;
+    color: #5a3d7e;
+    font-weight: 600;
+    margin: 0; /* Remove default margins */
+}
+
+/* Download button styling */
+.student-tuition__action-button--download {
+    background-color: #28a745; /* Green for download */
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    margin-top: 0; /* Override previous margin-top */
+}
+
+.student-tuition__action-button--download:hover:not(:disabled) {
+    background-color: #218838;
+}
+
+/* Table Wrapper for horizontal scrolling */
+.student-tuition__table-scroll-wrapper {
+    overflow-x: auto; /* Enable horizontal scrolling for the table */
+    width: 100%;
+}
+
+/* Table Styling */
+.student-tuition__table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px; /* Ensure table doesn't get too squished */
+}
+
+.student-tuition__table-header,
+.student-tuition__table-data {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    font-size: 0.9em;
+}
+
+.student-tuition__table-header {
+    background-color: #f8f8f8;
+    color: #5a3d7e;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.student-tuition__table tbody tr:hover {
+    background-color: #f2f2f2;
+}
+
+/* No data message */
+.student-tuition__no-data {
+    text-align: center;
+    color: #666;
+    padding: 50px 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 25px;
+}
+
+/* Pagination Controls */
+.student-tuition__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 15px;
+}
+
+.student-tuition__pagination-button {
+    background-color: #6c757d; /* Consistent with other action buttons */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+.student-tuition__pagination-button:hover:not(:disabled) {
+    background-color: #5a6268;
+}
+
+.student-tuition__pagination-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.student-tuition__pagination-info {
+    font-size: 0.95em;
+    color: #555;
+}
+
+/* Loading Spinner */
+.student-tuition__spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem; /* Generous padding for the spinner area */
+    width: 100%;
+}
+
+.student-tuition__spinner {
+    border: 4px solid rgba(118, 75, 162, 0.2); /* Light purple border */
+    border-top: 4px solid #764ba2; /* Darker purple top border */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .student-tuition__controls-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .student-tuition__input-group {
+        min-width: unset;
+    }
+    .student-tuition__action-button {
+        width: 100%;
+    }
+    .student-tuition__table-card {
+        padding: 15px;
+    }
+    .student-tuition__report-title {
+        font-size: 1.6em;
+    }
+    .student-tuition__action-button--download {
+        font-size: 0.85em;
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .student-tuition__container {
+        padding: 1rem 1rem;
+    }
+    .student-tuition__heading {
+        font-size: 2.2em;
+    }
+    .student-tuition__controls-card {
+        padding: 15px 20px;
+        gap: 15px;
+    }
+    .student-tuition__table-card {
+        padding: 10px;
+    }
+    .student-tuition__report-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .student-tuition__report-title {
+        font-size: 1.4em;
+        text-align: center;
+        width: 100%;
+    }
+    .student-tuition__action-button--download {
+        width: 100%; /* Make download button full width when stacked */
+        font-size: 0.9em;
+        padding: 10px 15px;
+    }
+    .student-tuition__table-header,
+    .student-tuition__table-data {
+        padding: 10px 8px;
+        font-size: 0.8em;
+    }
+
+    .student-tuition__pagination {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .student-tuition__pagination-button {
+        width: 100%;
+        max-width: 150px;
+    }
+
+    .student-tuition__no-data {
+        padding: 20px;
+        font-size: 1em;
+    }
+
+    .student-tuition__pdf-download-block {
+        justify-content: center; /* Center button when stacked */
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .student-tuition__container {
+        padding: 1rem 0.8rem;
+    }
+
+    .student-tuition__heading {
+        font-size: 1.8em;
+        margin-bottom: 1rem;
+    }
+
+    .student-tuition__controls-card {
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        gap: 10px;
+    }
+
+    .student-tuition__label {
+        font-size: 0.8em;
+    }
+
+    .student-tuition__select-input {
+        padding: 8px 10px;
+        font-size: 0.9em;
+    }
+
+    .student-tuition__action-button {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+
+    .student-tuition__table-header,
+    .student-tuition__table-data {
+        padding: 8px 5px;
+        font-size: 0.75em;
+    }
+    .student-tuition__report-title {
+        font-size: 1.2em;
+    }
+    .student-tuition__action-button--download {
+        font-size: 0.8em;
+        padding: 6px 10px;
+    }
+}

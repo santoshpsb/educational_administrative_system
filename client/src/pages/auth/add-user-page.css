@@ -1,0 +1,104 @@
+/* Overall page container */
+.account-form__container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 84px); /* Account for navbar height */
+  padding: 2rem 1rem;
+  font-family: 'Inter', sans-serif;
+  background-color: #f7f9fc;
+  color: #333;
+}
+
+/* Form block container */
+.account-form__block {
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.account-form__block h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #5a3d7e;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.account-form__warning {
+  background-color: #fff3cd;
+  border-left: 5px solid #ffc107;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: #664d14;
+  border-radius: 0.5rem;
+}
+
+/* Form group and labels */
+.account-form__group {
+  margin-bottom: 1.5rem;
+}
+
+.account-form__group label {
+  display: block;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 0.5rem;
+}
+
+/* Form inputs and select */
+.account-form__form input,
+.account-form__form select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  color: #2d3748;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.account-form__form input:focus,
+.account-form__form select:focus {
+  outline: none;
+  border-color: #764ba2;
+  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2);
+}
+
+.account-form__form input::placeholder {
+  color: #a0aec0;
+}
+
+/* Button styling */
+.account-form__button {
+  width: 100%;
+  padding: 0.85rem;
+  background-color: #5a3d7e;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(90, 61, 126, 0.3);
+}
+
+.account-form__button:hover {
+  background-color: #4d3369;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(90, 61, 126, 0.4);
+}
+
+.account-form__button:disabled {
+  background-color: #cbd5e0;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}

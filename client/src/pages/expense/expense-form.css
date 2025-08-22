@@ -1,0 +1,442 @@
+/* Overall Page Container for the Form - Consistent with student_add.css */
+.expense-form__page-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top to prevent form from being squished */
+    min-height: calc(100vh - 84px); /* Account for fixed Navbar height */
+    padding: 2rem 1rem; /* Generous padding for all sides */
+    font-family: 'Inter', sans-serif; /* Consistent font */
+    color: #333; /* Default text color */
+    box-sizing: border-box; /* Include padding in element's total width and height */
+    overflow-y: auto; /* Allow vertical scrolling if content overflows */
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* Form Styling - Consistent with student_add.css */
+.expense-form__form {
+    max-width: 600px; /* Adjusted max-width for typical expense form */
+    width: 100%; /* Ensure it takes full width up to max-width */
+    background: #fff;
+    padding: 1.5rem 2.5rem 2.5rem 2.5rem; /* Top, Right, Bottom, Left */
+    border-radius: 1rem; /* More pronounced rounded corners */
+    box-shadow: 0 10px 30px rgba(118, 75, 162, 0.1); /* Softer, larger shadow */
+    box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+/* Form Title (H2) - Consistent with student_add.css */
+.expense-form__form-title {
+    font-size: 2.2rem; /* Larger, more prominent title */
+    color: #5a3d7e; /* Darker purple for headings */
+    text-align: center;
+    margin-bottom: 1.5rem; /* More space below title */
+    font-weight: 700;
+    margin-top: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05); /* Subtle text shadow */
+}
+
+/* New: Section Card/Panel - Consistent with student_add.css */
+.expense-form__section-card {
+    background-color: #fcfcfc; /* Slightly different background for card */
+    border: 1px solid #e0e0e0; /* Light border */
+    border-radius: 0.75rem; /* Match form's border-radius or slightly smaller */
+    padding: 2rem; /* Internal padding for the card */
+    margin-bottom: 2rem; /* Space between cards */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Very subtle shadow for depth */
+}
+
+/* Section Heading (H3) within cards - Consistent with student_add.css */
+.expense-form__section-heading {
+    font-size: 1.8rem; /* Slightly larger for prominence */
+    margin-top: 0; /* Remove top margin if it's the first element in the card */
+    margin-bottom: 1.5rem; /* Adjust as needed */
+    text-align: center; /* Center section titles */
+    font-weight: 600;
+    background: linear-gradient(90deg, #764ba2 0%, #667eea 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border-bottom: 2px solid #e9d8fd; /* Subtle border at bottom */
+    padding-bottom: 0.75rem;
+}
+
+/* Input Field Container - Consistent with student_add.css */
+.expense-form__input-group {
+    margin-bottom: 1.5rem; /* Space between input groups */
+    position: relative; /* Needed for absolute positioning of icons/errors */
+}
+
+/* Label Styling - Consistent with student_add.css */
+.expense-form__label {
+    display: block; /* Make labels take full width */
+    margin-bottom: 0.5rem; /* Reduced space as it's part of the group */
+    font-weight: 600;
+    color: #4a5568; /* Darker text for labels */
+    font-size: 1rem;
+}
+
+.expense-form__label--mandatory::before {
+    content: "*"; /* Asterisk for mandatory fields */
+    color: #ef4444; /* Red color for asterisk */
+    margin-left: 0.25rem;
+    font-weight: 700;
+}
+
+/* Input Fields (text, select, date, textarea) - Consistent with student_add.css */
+.expense-form__text-input,
+.expense-form__select-input,
+.expense-form__textarea { /* Combined for common styles */
+    width: 100%; /* Full width within their container */
+    padding: 0.75rem 1rem; /* Generous padding */
+    border: 1px solid #cbd5e0; /* Light grey border */
+    border-radius: 0.5rem; /* Rounded corners */
+    font-size: 1rem;
+    color: #2d3748; /* Dark text for input values */
+    background-color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box; /* Include padding in element's total width */
+    margin-top: 0; /* Remove top margin as label has bottom margin */
+}
+
+.expense-form__text-input::placeholder {
+    color: #a0aec0; /* Lighter placeholder text */
+    opacity: 1; /* Ensure placeholder is visible */
+}
+
+.expense-form__text-input:focus,
+.expense-form__select-input:focus,
+.expense-form__textarea:focus {
+    outline: none; /* Remove default outline */
+    border-color: #764ba2; /* Purple border on focus */
+    box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2); /* Soft focus ring */
+}
+
+/* Specific styling for select dropdowns */
+.expense-form__select-input {
+    appearance: none; /* Removes default browser styling for select */
+    -webkit-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.2-6.5H18.6c-5.9%200-11.4%203.4-13.2%208.2-1.8%204.8-.4%2010.6%203.2%2014.2l128%20127.9c3.6%203.6%208.3%205.4%2013.1%205.4s9.5-1.8%2013.1-5.4l128-127.9c3.6-3.6%205-9.4%203.2-14.2z%22%2F%3E%3C%2Fsvg%3E'); /* Custom arrow for select */
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 12px;
+    padding-right: 40px; /* Make space for the custom arrow */
+}
+
+/* Styling for textarea */
+.expense-form__textarea {
+    resize: vertical; /* Allow vertical resizing only */
+    min-height: 80px;
+}
+
+
+/* New: Input with Icon Wrapper - Consistent with student_add.css */
+.expense-form__input-with-icon {
+    position: relative;
+    display: flex; /* Use flex to align icon and input */
+    align-items: center; /* Vertically center icon */
+}
+.expense-form__input-with-icon .expense-form__text-input,
+.expense-form__input-with-icon .expense-form__select-input,
+.expense-form__input-with-icon .expense-form__textarea {
+    padding-left: 2.5rem; /* Make space for the icon */
+}
+
+.expense-form__input-icon {
+    position: absolute;
+    left: 0.8rem;
+    color: #9ca3af; /* Light grey icon color */
+    font-size: 1rem;
+    pointer-events: none; /* Make sure it doesn't block clicks on the input */
+    z-index: 1; /* Ensure icon is above input if needed */
+}
+
+/* Error Styling - Consistent with student_add.css */
+.expense-form__input--error {
+    border-color: #ef4444; /* Red border for errors */
+}
+
+.expense-form__input--error:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); /* Red focus ring for errors */
+}
+
+.expense-form__error-message {
+    color: #ef4444; /* Red text for error messages */
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    font-weight: 500;
+    display: block; /* Ensure it takes its own line */
+}
+
+/* Error Icon - Consistent with student_add.css */
+.expense-form__error-icon {
+    position: absolute;
+    color: #ef4444; /* Red color */
+    font-size: 1.1rem;
+    pointer-events: none; /* Make sure it doesn't block clicks on the input */
+    z-index: 2; /* Ensure it's above the input */
+}
+/* Adjust error icon position within label when error message is below it */
+.expense-form__label > .expense-form__error-icon {
+    top: 45%; /* Center relative to the label's height after its content */
+    transform: translateY(-50%);
+    right: 0.8rem; /* Position to the right of the input */
+}
+
+
+/* Submit Button - Consistent with student_add.css */
+.expense-form__submit-button {
+    display: block; /* Take full width for easier centering */
+    width: fit-content; /* Adjust width to content */
+    margin: 3rem auto 0 auto; /* Center button and add space above */
+    padding: 0.8rem 2.5rem; /* Generous padding */
+    background: linear-gradient(90deg, #28a745 0%, #218838 100%); /* Green gradient background */
+    color: white;
+    border: none;
+    border-radius: 9999px; /* Pill shape */
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Smooth transitions */
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3); /* Button shadow */
+    outline: none; /* Remove default outline */
+}
+
+.expense-form__submit-button:hover {
+    transform: translateY(-3px); /* Lift effect on hover */
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4); /* Stronger shadow on hover */
+}
+
+.expense-form__submit-button:active {
+    transform: translateY(0); /* Press down effect on active */
+    box-shadow: 0 3px 10px rgba(40, 167, 69, 0.2);
+}
+
+/* New: Loading State for Submit Button - Consistent with student_add.css */
+.expense-form__submit-button--loading {
+    cursor: not-allowed;
+    background: linear-gradient(90deg, #a0a0a0 0%, #b0b0b0 100%); /* Grey out */
+    box-shadow: none;
+    transform: none;
+    display: flex; /* Use flex to center spinner and text */
+    align-items: center;
+    justify-content: center;
+}
+
+.expense-form__submit-button--loading .expense-form__spinner {
+    display: inline-block;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 0.8s linear infinite;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* --- React Toastify Custom Styles (Copied from student_add.css for consistency) --- */
+.Toastify__toast-container {
+    padding: 5rem;
+    font-family: 'Inter', sans-serif;
+    z-index: 9999;
+    width: fit-content;
+    max-width: 320px;
+}
+
+.Toastify__toast {
+    border-radius: 0.75rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    color: #fff;
+    min-height: auto;
+    display: flex;
+    align-items: center;
+}
+
+.Toastify__toast-icon {
+    margin-right: 0.75rem;
+    font-size: 1.5rem;
+    color: #ffffff;
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.4));
+}
+
+.Toastify__progress-bar {
+    background-color: rgba(255, 255, 255, 1);
+    height: 5px;
+    border-radius: 2px;
+}
+
+.Toastify__toast--success {
+    background: linear-gradient(90deg, #28a745 0%, #218838 100%);
+}
+
+.Toastify__toast--error {
+    background: linear-gradient(90deg, #dc3545 0%, #c82333 100%);
+}
+
+.Toastify__toast--warning {
+    background: linear-gradient(90deg, #ffc107 0%, #e0a800 100%);
+    color: #212529;
+}
+
+.Toastify__toast--warning .Toastify__toast-icon {
+    color: #212529;
+}
+
+.Toastify__toast--info {
+    background: linear-gradient(90deg, #17a2b8 0%, #138496 100%);
+}
+
+.Toastify__close-button {
+    color: rgba(255, 255, 255, 0.9);
+    opacity: 1;
+    font-size: 1.5rem;
+    right: 15px;
+    transition: color 0.2s ease;
+    filter: drop-shadow(0 0 1px rgba(0,0,0,0.4));
+}
+
+.Toastify__close-button:hover {
+    color: #fff;
+}
+
+.Toastify__toast-icon svg {
+    color: white !important;
+    fill: white !important;
+    background: none !important;
+    width: 1.5rem;
+    height: 1.5rem;
+    filter: drop-shadow(0 0 1px rgba(0,0,0,0.6));
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) { /* Tablet and smaller desktops */
+    .expense-form__form {
+        padding: 2rem;
+    }
+    .expense-form__form-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+    .expense-form__section-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .expense-form__section-heading {
+        font-size: 1.6rem;
+        margin-bottom: 1.2rem;
+    }
+    .expense-form__input-group {
+        margin-bottom: 1.2rem;
+    }
+    .expense-form__text-input,
+    .expense-form__select-input,
+    .expense-form__textarea {
+        padding: 0.6rem 0.9rem;
+        font-size: 0.95rem;
+    }
+    .expense-form__input-with-icon .expense-form__text-input,
+    .expense-form__input-with-icon .expense-form__select-input,
+    .expense-form__input-with-icon .expense-form__textarea {
+        padding-left: 2.5rem;
+    }
+    .expense-form__label {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 768px) { /* Smaller tablets and large phones */
+    .expense-form__page-container {
+        padding: 1rem 0.5rem;
+        align-items: stretch;
+    }
+    .expense-form__form {
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+        box-shadow: 0 5px 20px rgba(118, 75, 162, 0.1);
+    }
+    .expense-form__form-title {
+        font-size: 1.8rem;
+        margin-bottom: 1.2rem;
+    }
+    .expense-form__section-heading {
+        font-size: 1.4rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.8rem;
+    }
+    .expense-form__label {
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+    }
+    .expense-form__text-input,
+    .expense-form__select-input,
+    .expense-form__textarea {
+        padding: 0.5rem 0.7rem;
+        font-size: 0.9rem;
+    }
+    .expense-form__input-with-icon .expense-form__text-input,
+    .expense-form__input-with-icon .expense-form__select-input,
+    .expense-form__input-with-icon .expense-form__textarea {
+        padding-left: 2.5rem;
+    }
+    .expense-form__submit-button {
+        padding: 0.6rem 1.5rem;
+        font-size: 1rem;
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 480px) { /* Smaller Phones */
+    .expense-form__form {
+        padding: 1rem;
+    }
+    .expense-form__form-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .expense-form__section-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    .expense-form__section-heading {
+        font-size: 1.2rem;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
+    }
+    .expense-form__label {
+        font-size: 0.85rem;
+        margin-bottom: 0.4rem;
+    }
+    .expense-form__input-group {
+        margin-bottom: 1rem;
+    }
+    .expense-form__text-input,
+    .expense-form__select-input,
+    .expense-form__textarea {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.85rem;
+    }
+    .expense-form__input-with-icon .expense-form__text-input,
+    .expense-form__input-with-icon .expense-form__select-input,
+    .expense-form__input-with-icon .expense-form__textarea {
+        padding-left: 2.5rem;
+    }
+    .expense-form__error-message {
+        font-size: 0.8rem;
+    }
+    .expense-form__submit-button {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.9rem;
+        margin-top: 1.5rem;
+    }
+}

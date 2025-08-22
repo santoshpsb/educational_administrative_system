@@ -1,0 +1,416 @@
+/* teacher_add.css */
+
+/* Overall Page Container for the Form */
+.teacher-add-page__container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top to prevent form from being squished */
+    min-height: calc(100vh - 84px); /* Account for fixed Navbar height */
+    padding: 2rem 1rem; /* Generous padding for all sides */
+    font-family: 'Inter', sans-serif; /* Consistent font */
+    color: #333; /* Default text color */
+    box-sizing: border-box; /* Include padding in element's total width and height */
+    overflow-y: auto; /* Allow vertical scrolling if content overflows */
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* Form Styling */
+.teacher-add-page__form {
+    max-width: 800px; /* Increased max-width for consistency with student-add */
+    width: 100%; /* Ensure it takes full width up to max-width */
+    background: #fff;
+    padding: 1.5rem 2.5rem 2.5rem 2.5rem; /* Top, Right, Bottom, Left - Consistent padding */
+    border-radius: 1rem; /* More pronounced rounded corners */
+    box-shadow: 0 10px 30px rgba(118, 75, 162, 0.1); /* Softer, larger shadow */
+    box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+/* Form Title (H2) */
+.teacher-add-page__form-title {
+    font-size: 2.2rem; /* Larger, more prominent title */
+    color: #5a3d7e; /* Darker purple for headings */
+    text-align: center;
+    margin-bottom: 1.5rem; /* More space below title */
+    font-weight: 700;
+    margin-top: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05); /* Subtle text shadow */
+}
+
+/* New: Section Card/Panel - Added for consistency with student_add.css */
+.teacher-add-page__section-card {
+    background-color: #fcfcfc; /* Slightly different background for card */
+    border: 1px solid #e0e0e0; /* Light border */
+    border-radius: 0.75rem; /* Match form's border-radius or slightly smaller */
+    padding: 2rem; /* Internal padding for the card */
+    margin-bottom: 2rem; /* Space between cards */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Very subtle shadow for depth */
+}
+
+/* Section Heading (H3) within cards - Consistent with student_add.css */
+.teacher-add-page__section-heading {
+    font-size: 1.8rem; /* Slightly larger for prominence */
+    margin-top: 0; /* Remove top margin if it's the first element in the card */
+    margin-bottom: 1.5rem; /* Adjust as needed */
+    text-align: center; /* Center section titles */
+    font-weight: 600;
+    background: linear-gradient(90deg, #764ba2 0%, #667eea 100%); /* Consistent gradient */
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border-bottom: 2px solid #e9d8fd; /* Subtle border at bottom */
+    padding-bottom: 0.75rem;
+}
+
+/* New: Input Field Container - Consistent with student_add.css */
+.teacher-add-page__input-group {
+    margin-bottom: 1.5rem; /* Space between input groups */
+    position: relative; /* Needed for absolute positioning of icons/errors */
+}
+
+/* Label Styling - Consistent with student_add.css */
+.teacher-add-page__label {
+    display: block; /* Make labels take full width */
+    margin-bottom: 0.5rem; /* Reduced space as it's part of the group */
+    font-weight: 600;
+    color: #4a5568; /* Darker text for labels */
+    font-size: 1rem;
+}
+
+/* Mandatory Field Indicator - Consistent with student_add.css */
+.teacher-add-page__label--mandatory::before {
+    content: "*"; /* Asterisk for mandatory fields */
+    color: #ef4444; /* Red color for asterisk */
+    margin-left: 0.25rem;
+    font-weight: 700;
+}
+
+/* Input Fields (text, select, date) - Consistent with student_add.css */
+.teacher-add-page__text-input,
+.teacher-add-page__select-input {
+    width: 100%; /* Full width within their container */
+    padding: 0.75rem 1rem; /* Generous padding */
+    border: 1px solid #cbd5e0; /* Light grey border */
+    border-radius: 0.5rem; /* Rounded corners */
+    font-size: 1rem;
+    color: #2d3748; /* Dark text for input values */
+    background-color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box; /* Include padding in element's total width */
+    margin-top: 0; /* Remove top margin as label has bottom margin */
+}
+
+.teacher-add-page__text-input::placeholder {
+    color: #a0aec0; /* Lighter placeholder text */
+    opacity: 1; /* Ensure placeholder is visible */
+}
+
+.teacher-add-page__text-input:focus,
+.teacher-add-page__select-input:focus {
+    outline: none; /* Remove default outline */
+    border-color: #764ba2; /* Purple border on focus */
+    box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2); /* Soft focus ring */
+}
+
+/* New: Input with Icon Wrapper - Consistent with student_add.css */
+.teacher-add-page__input-with-icon {
+    position: relative;
+    display: flex; /* Use flex to align icon and input */
+    align-items: center; /* Vertically center icon */
+}
+.teacher-add-page__input-with-icon .teacher-add-page__text-input,
+.teacher-add-page__input-with-icon .teacher-add-page__select-input {
+    padding-left: 2.5rem; /* Make space for the icon */
+    /* Add padding-right for the error icon */
+    padding-right: 2.5rem; /* Default space for potential error icon */
+}
+
+/* Icon inside input fields - Consistent with student_add.css */
+.teacher-add-page__input-icon {
+    position: absolute;
+    left: 0.8rem;
+    color: #9ca3af; /* Light grey icon color */
+    font-size: 1rem;
+    pointer-events: none; /* Make sure it doesn't block clicks on the input */
+    z-index: 1; /* Ensure icon is above input if needed */
+}
+
+/* Error Styling - Consistent with student_add.css */
+.teacher-add-page__input--error {
+    border-color: #ef4444; /* Red border for error */
+}
+
+.teacher-add-page__input--error:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); /* Red focus ring for error */
+}
+
+/* New: Error icon positioned INSIDE input field */
+.teacher-add-page__error-icon {
+    position: absolute;
+    right: 1.5rem; /* Position from the right */
+    top: 50%; /* Center vertically */
+    transform: translateY(-50%); /* Adjust for perfect vertical centering */
+    color: #ef4444; /* Red color for error icon */
+    font-size: 1rem; /* Consistent size with other icons */
+    pointer-events: none; /* Ensure it doesn't block input interaction */
+    z-index: 2; /* Ensure it's above the input */
+}
+
+/* Adjust padding for inputs with error to prevent text overlapping error icon */
+.teacher-add-page__text-input.teacher-add-page__input--error,
+.teacher-add-page__select-input.teacher-add-page__input--error {
+    padding-right: 2.5rem; /* Increase padding to make space for the error icon */
+}
+
+
+.teacher-add-page__error-message {
+    color: #ef4444; /* Red color for error message */
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    /* Removed display: flex and align-items: center as icon is now inside input */
+}
+
+/* Submit Button - Consistent with student_add.css */
+.teacher-add-page__submit-button {
+    display: block;
+    width: auto;
+    min-width: 180px; /* Ensure button has a decent minimum width */
+    margin: 2.5rem auto 0 auto; /* Center button and add top margin */
+    padding: 0.85rem 2rem; /* Generous padding */
+    background-color: #5a3d7e; /* Purple button color */
+    color: white;
+    border: none;
+    border-radius: 0.6rem; /* Slightly rounded corners */
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 10px rgba(90, 61, 126, 0.2); /* Subtle shadow */
+    text-align: center;
+}
+
+.teacher-add-page__submit-button:hover:not(:disabled) {
+    background-color: #764ba2; /* Lighter purple on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+    box-shadow: 0 6px 15px rgba(90, 61, 126, 0.3); /* Enhanced shadow on hover */
+}
+
+.teacher-add-page__submit-button:disabled {
+    background-color: #cccccc; /* Grey out when disabled */
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Loading state for submit button - Consistent with student_add.css */
+.teacher-add-page__submit-button--loading {
+    background-color: #764ba2; /* Keep purple color during loading */
+    cursor: wait;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.teacher-add-page__spinner {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid #fff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Specific styling for dynamic class assignment inputs */
+.teacher-add-page__class-assignment-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: flex-end; /* Align items to the bottom */
+}
+
+/* Wrapper for class select inputs to handle icons */
+.teacher-add-page__class-select-wrapper {
+    flex: 1; /* Allow selects to grow */
+    margin-bottom: 0; /* Remove bottom margin from individual input groups within this flex container */
+    position: relative; /* Needed for the icon */
+}
+
+.teacher-add-page__class-select {
+    width: 100%; /* Full width within their container */
+    padding: 0.75rem 1rem; /* Generous padding */
+    padding-left: 2.5rem; /* Make space for the icon */
+    border: 1px solid #cbd5e0; /* Light grey border */
+    border-radius: 0.5rem; /* Rounded corners */
+    font-size: 1rem;
+    color: #2d3748; /* Dark text for input values */
+    background-color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box; /* Include padding in element's total width */
+    appearance: none; /* Remove default browser styling for select arrow */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%234A5568" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>'); /* Custom arrow */
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1.5em; /* Size of the custom arrow */
+}
+
+.teacher-add-page__class-select:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2);
+}
+
+.teacher-add-page__remove-class-button {
+    background-color: #e53e3e; /* Red for remove button */
+    color: white;
+    border: none;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+    height: fit-content; /* Adjust height to fit content */
+    display: flex; /* Make it a flex container */
+    align-items: center; /* Center content vertically */
+    justify-content: center; /* Center content horizontally */
+    gap: 0.25rem; /* Small gap between icon and potential text */
+}
+
+.teacher-add-page__remove-class-button .fas {
+    font-size: 1.1rem; /* Adjust icon size within the button */
+}
+
+
+.teacher-add-page__remove-class-button:hover {
+    background-color: #c53030;
+}
+
+.teacher-add-page__add-class-button {
+    display: block;
+    width: auto;
+    margin: 1.5rem auto 0 auto;
+    padding: 0.75rem 1.5rem;
+    background-color: #38a169; /* Green for add button */
+    color: white;
+    border: none;
+    border-radius: 0.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.teacher-add-page__add-class-button:hover {
+    background-color: #2f855a;
+    transform: translateY(-1px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .teacher-add-page__form {
+        padding: 1.5rem;
+    }
+    .teacher-add-page__form-title {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+    .teacher-add-page__section-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .teacher-add-page__section-heading {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .teacher-add-page__input-group {
+        margin-bottom: 1rem;
+    }
+    .teacher-add-page__class-assignment-group {
+        flex-direction: column; /* Stack class inputs vertically on smaller screens */
+        align-items: stretch; /* Stretch items to full width */
+        gap: 0.6rem;
+    }
+
+    .teacher-add-page__class-select {
+        width: 100%; /* Full width for stacked selects */
+    }
+
+    .teacher-add-page__remove-class-button {
+        width: 100%; /* Full width for remove button */
+        padding: 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    .teacher-add-page__add-class-button {
+        width: 100%; /* Full width button */
+        padding: 0.7rem;
+        font-size: 0.95rem;
+    }
+
+    .teacher-add-page__submit-button {
+        padding: 0.75rem 1.8rem;
+        font-size: 1rem;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 480px) { /* Smaller Phones */
+    .teacher-add-page__form {
+        padding: 1rem;
+    }
+    .teacher-add-page__form-title {
+        font-size: 1.6rem;
+        margin-bottom: 0.8rem;
+    }
+    .teacher-add-page__section-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    .teacher-add-page__section-heading {
+        font-size: 1.3rem;
+        margin-bottom: 0.8rem;
+        padding-bottom: 0.5rem;
+    }
+    .teacher-add-page__label {
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+    }
+    .teacher-add-page__text-input,
+    .teacher-add-page__select-input {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    .teacher-add-page__input-with-icon .teacher-add-page__text-input,
+    .teacher-add-page__input-with-icon .teacher-add-page__select-input {
+        padding-left: 2rem; /* Adjust padding for smaller screens */
+        padding-right: 2rem; /* Adjust padding for smaller screens */
+    }
+    .teacher-add-page__input-icon {
+        left: 0.6rem;
+        font-size: 0.9rem;
+    }
+    .teacher-add-page__error-icon { /* Adjust for smaller screens */
+        right: 0.6rem;
+        font-size: 0.9rem;
+    }
+    .teacher-add-page__error-message {
+        font-size: 0.8rem;
+    }
+    .teacher-add-page__submit-button {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+        min-width: 150px;
+    }
+    .teacher-add-page__remove-class-button,
+    .teacher-add-page__add-class-button {
+        padding: 0.5rem 0.7rem;
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,298 @@
+/* Overall Page Container for the Form */
+.teacher-salary-add__page-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Align to top to prevent form from being squished */
+  min-height: calc(100vh - 84px); /* Account for fixed Navbar height */
+  padding: 2rem 1rem; /* Generous padding for all sides */
+  font-family: 'Inter', sans-serif; /* Consistent font */
+  color: #333; /* Default text color */
+  box-sizing: border-box; /* Include padding in element's total width and height */
+  overflow-y: auto; /* Allow vertical scrolling if content overflows */
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* Form Styling */
+.teacher-salary-add__form {
+  max-width: 600px; /* Adjusted max-width for salary form, slightly smaller */
+  width: 100%; /* Ensure it takes full width up to max-width */
+  background: #fff;
+  padding: 1.5rem 2.5rem 2.5rem 2.5rem; /* Consistent padding */
+  border-radius: 1rem; /* More pronounced rounded corners */
+  box-shadow: 0 10px 30px rgba(118, 75, 162, 0.1); /* Softer, larger shadow */
+  box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+/* Form Title (H2) */
+.teacher-salary-add__form-title {
+  font-size: 2.2rem; /* Larger, more prominent title */
+  color: #5a3d7e; /* Darker purple for headings */
+  text-align: center;
+  margin-bottom: 1.5rem; /* More space below title */
+  font-weight: 700;
+  margin-top: 0; /* Remove any default top margin for the title */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05); /* Subtle text shadow */
+}
+
+/* Section Card/Panel */
+.teacher-salary-add__section-card {
+  background-color: #fcfcfc; /* Slightly different background for card */
+  border: 1px solid #e0e0e0; /* Light border */
+  border-radius: 0.75rem; /* Match form's border-radius or slightly smaller */
+  padding: 2rem; /* Internal padding for the card */
+  margin-bottom: 2rem; /* Space between cards */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Very subtle shadow for depth */
+}
+
+/* Section Heading (H3) within cards */
+.teacher-salary-add__section-heading {
+  font-size: 1.8rem; /* Slightly larger for prominence */
+  margin-top: 0; /* Remove top margin if it's the first element in the card */
+  margin-bottom: 1.5rem; /* Adjust as needed */
+  text-align: center; /* Center section titles */
+  font-weight: 600;
+  background: linear-gradient(90deg, #764ba2 0%, #667eea 100%); /* Consistent gradient */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border-bottom: 2px solid #e9d8fd; /* Subtle border at bottom */
+  padding-bottom: 0.75rem;
+}
+
+/* Input Field Container */
+.teacher-salary-add__input-group {
+  margin-bottom: 1.5rem; /* Space between input groups */
+  position: relative; /* Needed for absolute positioning of icons/errors */
+}
+
+/* Label Styling */
+.teacher-salary-add__label {
+  display: block; /* Make labels take full width */
+  margin-bottom: 0.5rem; /* Reduced space as it's part of the group */
+  font-weight: 600;
+  color: #4a5568; /* Darker text for labels */
+  font-size: 1rem;
+}
+
+/* Mandatory Field Indicator */
+.teacher-salary-add__label--mandatory::before {
+  content: "*"; /* Asterisk for mandatory fields */
+  color: #ef4444; /* Red color for asterisk */
+  margin-left: 0.25rem;
+  font-weight: 700;
+}
+
+/* Input Fields (text, number, month) */
+.teacher-salary-add__text-input,
+.teacher-salary-add__select-input { /* Added select-input for consistency, though not used here */
+  width: 100%; /* Full width within their container */
+  padding: 0.75rem 1rem; /* Generous padding */
+  border: 1px solid #cbd5e0; /* Light grey border */
+  border-radius: 0.5rem; /* Rounded corners */
+  font-size: 1rem;
+  color: #2d3748; /* Dark text for input values */
+  background-color: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box; /* Include padding in element's total width */
+  margin-top: 0; /* Remove top margin as label has bottom margin */
+}
+
+.teacher-salary-add__text-input::placeholder {
+  color: #a0aec0; /* Lighter placeholder text */
+  opacity: 1; /* Ensure placeholder is visible */
+}
+
+.teacher-salary-add__text-input:focus,
+.teacher-salary-add__select-input:focus {
+  outline: none; /* Remove default outline */
+  border-color: #764ba2; /* Purple border on focus */
+  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2); /* Soft focus ring */
+}
+
+/* Input with Icon Wrapper */
+.teacher-salary-add__input-with-icon {
+    position: relative;
+    display: flex; /* Use flex to align icon and input */
+    align-items: center; /* Vertically center icon */
+}
+.teacher-salary-add__input-with-icon .teacher-salary-add__text-input,
+.teacher-salary-add__input-with-icon .teacher-salary-add__select-input {
+    padding-left: 2.5rem; /* Make space for the icon */
+    padding-right: 2.5rem; /* Default space for potential error icon */
+}
+
+/* Icon inside input fields */
+.teacher-salary-add__input-icon {
+  position: absolute;
+  left: 0.8rem;
+  color: #9ca3af; /* Light grey icon color */
+  font-size: 1rem;
+  pointer-events: none; /* Make sure it doesn't block clicks on the input */
+  z-index: 1; /* Ensure icon is above input if needed */
+}
+
+/* Error Styling */
+.teacher-salary-add__input--error {
+  border-color: #ef4444; /* Red border for error */
+}
+
+.teacher-salary-add__input--error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); /* Red focus ring for error */
+}
+
+/* Error icon positioned INSIDE input field */
+.teacher-salary-add__error-input-icon {
+  position: absolute;
+  right: 0.8rem; /* Position from the right */
+  top: 50%; /* Center vertically */
+  transform: translateY(-50%); /* Adjust for perfect vertical centering */
+  color: #ef4444; /* Red color for error icon */
+  font-size: 1rem; /* Consistent size with other icons */
+  pointer-events: none; /* Ensure it doesn't block input interaction */
+  z-index: 2; /* Ensure it's above the input */
+}
+
+/* Adjust padding for inputs with error to prevent text overlapping error icon */
+.teacher-salary-add__text-input.teacher-salary-add__input--error,
+.teacher-salary-add__select-input.teacher-salary-add__input--error {
+  padding-right: 2.5rem; /* Increase padding to make space for the error icon */
+}
+
+.teacher-salary-add__error-message {
+  color: #ef4444; /* Red color for error message */
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+/* Submit Button */
+.teacher-salary-add__submit-button {
+  display: block;
+  width: auto;
+  min-width: 180px;
+  margin: 2.5rem auto 0 auto;
+  padding: 0.85rem 2rem;
+  background-color: #5a3d7e;
+  color: white;
+  border: none;
+  border-radius: 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 10px rgba(90, 61, 126, 0.2);
+  text-align: center;
+}
+
+.teacher-salary-add__submit-button:hover:not(:disabled) {
+  background-color: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(90, 61, 126, 0.3);
+}
+
+.teacher-salary-add__submit-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Loading state for submit button */
+.teacher-salary-add__submit-button--loading {
+  background-color: #764ba2;
+  cursor: wait;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.teacher-salary-add__spinner {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid #fff;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- Responsive adjustments --- */
+@media (max-width: 768px) {
+  .teacher-salary-add__form {
+    padding: 1.5rem;
+  }
+  .teacher-salary-add__form-title {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  .teacher-salary-add__section-card {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .teacher-salary-add__section-heading {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .teacher-salary-add__input-group {
+    margin-bottom: 1rem;
+  }
+  .teacher-salary-add__submit-button {
+    padding: 0.75rem 1.8rem;
+    font-size: 1rem;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 480px) { /* Smaller Phones */
+  .teacher-salary-add__form {
+    padding: 1rem;
+  }
+  .teacher-salary-add__form-title {
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+  }
+  .teacher-salary-add__section-card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  .teacher-salary-add__section-heading {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+  }
+  .teacher-salary-add__label {
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+  .teacher-salary-add__text-input,
+  .teacher-salary-add__select-input {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  .teacher-salary-add__input-with-icon .teacher-salary-add__text-input,
+  .teacher-salary-add__input-with-icon .teacher-salary-add__select-input {
+    padding-left: 2rem; /* Adjust padding for smaller screens */
+    padding-right: 2rem; /* Adjust padding for smaller screens */
+  }
+  .teacher-salary-add__input-icon {
+    left: 0.6rem;
+    font-size: 0.9rem;
+  }
+  .teacher-salary-add__error-input-icon { /* Adjust for smaller screens */
+    right: 0.6rem;
+    font-size: 0.9rem;
+  }
+  .teacher-salary-add__error-message {
+    font-size: 0.8rem;
+  }
+  .teacher-salary-add__submit-button {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+    min-width: 150px;
+  }
+}
